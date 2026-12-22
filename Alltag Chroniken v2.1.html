@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alltag Chroniken — Dein Begleiter für Deutschland</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFE8;
+      --border: #E5DDD0;
+      --text: #1F2421;
+      --muted: #646A65;
+      --accent: #0F766E;
+      --accent-soft: rgba(15, 118, 110, 0.12);
+      --accent-ink: #FFFFFF;
+      --arbeit: #059669;
+      --arbeit-bg: rgba(16, 185, 129, 0.17);
+      --stretch: #D97706;
+      --stretch-bg: rgba(245, 158, 11, 0.20);
+      --tier-basic: #059669;
+      --tier-basic-bg: rgba(16, 185, 129, 0.14);
+      --tier-medium: #D97706;
+      --tier-medium-bg: rgba(245, 158, 11, 0.16);
+      --tier-inter: #7C3AED;
+      --tier-inter-bg: rgba(124, 58, 237, 0.14);
+      --danger: #DC2626;
+      --shadow: 0 6px 24px rgba(31, 36, 33, 0.07);
+      --radius: 16px;
+      --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    }
+
+    html.dark {
+      --bg: #0F1419;
+      --surface: #182028;
+      --surface-alt: #1F2A35;
+      --border: #2C3A47;
+      --text: #EEF2F6;
+      --muted: #9AA7B4;
+      --accent: #2DD4BF;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --accent-ink: #072724;
+      --arbeit: #34D399;
+      --arbeit-bg: rgba(52, 211, 153, 0.18);
+      --stretch: #FBBF24;
+      --stretch-bg: rgba(251, 191, 36, 0.18);
+      --tier-basic: #34D399;
+      --tier-basic-bg: rgba(52, 211, 153, 0.16);
+      --tier-medium: #FBBF24;
+      --tier-medium-bg: rgba(251, 191, 36, 0.18);
+      --tier-inter: #A78BFA;
+      --tier-inter-bg: rgba(167, 139, 250, 0.18);
+      --danger: #F87171;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button {
+      font-family: var(--font-ui);
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .offline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      display: inline-block;
+    }
+    .count-badge {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 4vw, 38px);
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 15px;
+    }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .filter-tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+    .filter-tab:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .filter-tab.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* Story Grid */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .story-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .story-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .story-meta {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .tier-badge.basic {
+      color: var(--tier-basic);
+      background: var(--tier-basic-bg);
+      border-color: var(--tier-basic);
+    }
+    .tier-badge.medium {
+      color: var(--tier-medium);
+      background: var(--tier-medium-bg);
+      border-color: var(--tier-medium);
+    }
+    .tier-badge.intermediate {
+      color: var(--tier-inter);
+      background: var(--tier-inter-bg);
+      border-color: var(--tier-inter);
+    }
+    .story-card h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .story-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .story-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Reader View */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .desktop-inspector { display: none; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .reader-header { margin-bottom: 18px; }
+    .reader-header h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.5vw, 34px);
+      margin: 8px 0 6px;
+      line-height: 1.2;
+    }
+    .reader-sub { color: var(--muted); font-size: 14px; margin: 0; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .toggle-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .toggle-btn.active-arbeit {
+      border-color: var(--arbeit);
+      background: var(--arbeit-bg);
+      color: var(--arbeit);
+    }
+    .toggle-btn.active-stretch {
+      border-color: var(--stretch);
+      background: var(--stretch-bg);
+      color: var(--stretch);
+    }
+
+    .paragraph-block { margin-bottom: 24px; }
+    .paragraph-block:last-child { margin-bottom: 0; }
+    .story-p {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.85;
+      margin: 0 0 8px;
+    }
+    @media (max-width: 600px) {
+      .story-p { font-size: 18px; line-height: 1.8; }
+    }
+    .word-token {
+      display: inline;
+      padding: 1px 2px;
+      margin: 0 -1px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .word-token:hover { background: var(--accent-soft); }
+    .word-token.active-word {
+      background: var(--accent) !important;
+      color: var(--accent-ink) !important;
+      font-weight: 600;
+    }
+    .hl-arbeit .word-token[data-tag="arbeit"] {
+      background: var(--arbeit-bg);
+      border-bottom: 2px solid var(--arbeit);
+    }
+    .hl-stretch .word-token[data-tag="stretch"] {
+      background: var(--stretch-bg);
+      border-bottom: 2px solid var(--stretch);
+    }
+    .trans-btn {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .trans-btn:hover { text-decoration: underline; }
+    .trans-box {
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .story-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    /* Inspector */
+    .desktop-inspector { position: sticky; top: 84px; }
+    .insp-empty {
+      text-align: center;
+      padding: 24px 8px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .insp-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .insp-tag.arbeit {
+      background: var(--arbeit-bg);
+      color: var(--arbeit);
+      border-color: var(--arbeit);
+    }
+    .insp-tag.stretch {
+      background: var(--stretch-bg);
+      color: var(--stretch);
+      border-color: var(--stretch);
+    }
+    .insp-word {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .insp-base {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 4px 0 14px;
+    }
+    .insp-meaning {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .insp-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .insp-val { font-size: 16px; font-weight: 700; }
+    .insp-note {
+      font-size: 12.5px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      margin-bottom: 14px;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .primary-btn.saved {
+      background: var(--arbeit);
+      color: #FFFFFF;
+    }
+
+    /* Mobile Bottom Sheet */
+    .mobile-sheet-wrap { display: none; }
+    @media (max-width: 960px) {
+      .mobile-sheet-wrap {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        transform: translateY(110%);
+        transition: transform 0.22s ease;
+        padding: 0 12px 12px;
+        pointer-events: none;
+      }
+      .mobile-sheet-wrap.open { transform: translateY(0); }
+      .mobile-sheet {
+        pointer-events: auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 16px;
+        box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.25);
+        max-height: 60vh;
+        overflow-y: auto;
+      }
+    }
+
+    /* Drawers */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: min(360px, 92vw);
+      z-index: 60;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+      transition: transform 0.24s ease;
+    }
+    .drawer.right { right: 0; transform: translateX(102%); }
+    .drawer.left { left: 0; border-left: none; border-right: 1px solid var(--border); transform: translateX(-102%); }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-head h2 { margin: 0; font-size: 17px; }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer-foot {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    .menu-item {
+      text-align: left;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .menu-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .saved-item {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .hidden { display: none !important; }
+    .icon-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--muted);
+      padding: 2px 6px;
+    }
+    .danger-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--danger);
+      background: transparent;
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sec-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Verbs Section */
+    .verbs-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .verb-search {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      outline: none;
+    }
+    .verb-search:focus { border-color: var(--accent); }
+    .verbs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .verb-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+    .verb-card:hover, .verb-card.open { border-color: var(--accent); }
+    .verb-head {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .verb-inf {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .verb-en { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .verb-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .v-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+    .v-badge.aux-sein {
+      color: #0284C7;
+      border-color: rgba(2, 132, 199, 0.35);
+      background: rgba(2, 132, 199, 0.1);
+    }
+    .v-badge.aux-haben {
+      color: var(--arbeit);
+      border-color: rgba(16, 185, 129, 0.35);
+      background: var(--arbeit-bg);
+    }
+    .verb-body {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .verb-card.open .verb-body { display: block; }
+    .conj-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+    .conj-table td {
+      padding: 4px 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .conj-table td:first-child { color: var(--muted); font-weight: 700; width: 38%; }
+    .conj-table td:last-child { font-weight: 600; }
+    .tense-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tense-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .tense-box strong {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .verb-ex {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+    }
+    .verb-ex .de { font-weight: 700; margin-bottom: 2px; }
+    .verb-ex .en { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="home-brand-btn" type="button" class="brand" title="Back to Story Library">
+        <span class="brand-badge">AC</span>
+        <span>
+          <div class="brand-title">Alltag Chroniken</div>
+          <div class="brand-sub">Dein Begleiter für Deutschland</div>
+        </span>
+      </button>
+
+      <div class="top-actions">
+        <span class="pill-btn" title="100% offline — zero external requests">
+          <span class="offline-dot"></span>
+          <span>Offline</span>
+        </span>
+        <button id="stories-menu-btn" type="button" class="pill-btn">
+          <span>☰</span>
+          <span>Stories</span>
+        </button>
+        <button id="verbs-nav-btn" type="button" class="pill-btn">
+          <span>⚡</span>
+          <span>Verbs (100)</span>
+        </button>
+        <button id="theme-btn" type="button" class="pill-btn" title="Toggle Light/Dark Mode">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <button id="saved-btn" type="button" class="pill-btn">
+          <span>Saved</span>
+          <span id="saved-count" class="count-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Library View -->
+    <section id="library-view">
+      <div class="hero">
+        <div class="hero-tag">i+1 Comprehensible Input • 100% Offline</div>
+        <h1>Alltag Chroniken</h1>
+        <p>Ten dramatic, real-life stories from everyday life in Germany—organized into <strong>Basic (A1+)</strong>, <strong>Medium (A1+/A2)</strong>, and <strong>Intermediate (A2)</strong>. Click <strong>any German word</strong> to inspect its base form, meaning, and grammar note.</p>
+        <div style="margin-top:16px;">
+          <button id="hero-verbs-btn" type="button" class="pill-btn" style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent);">
+            Open 100 Essential Verbs (Verben-Lexikon) →
+          </button>
+        </div>
+      </div>
+
+      <div id="filter-bar" class="filter-bar" role="tablist" aria-label="Filter stories by difficulty">
+        <button type="button" class="filter-tab active" data-filter="all">All (10)</button>
+        <button type="button" class="filter-tab" data-filter="basic">Basic · A1+ (4)</button>
+        <button type="button" class="filter-tab" data-filter="medium">Medium · A1+/A2 (3)</button>
+        <button type="button" class="filter-tab" data-filter="intermediate">Intermediate · A2 (3)</button>
+      </div>
+
+      <div id="story-grid" class="story-grid"></div>
+    </section>
+
+    <!-- Reader View -->
+    <section id="reader-view" class="hidden">
+      <div class="reader-layout">
+        <div>
+          <article class="card">
+            <div class="reader-header">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <button id="back-library-btn" type="button" class="pill-btn" style="padding:5px 10px;font-size:12px;">← Library</button>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span id="reader-tier-badge" class="tier-badge"></span>
+                  <span id="reader-meta" class="story-meta"></span>
+                </div>
+              </div>
+              <h1 id="reader-title"></h1>
+              <p id="reader-sub" class="reader-sub"></p>
+
+              <div class="toolbar">
+                <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted);">Highlight:</span>
+                <button id="hl-arbeit-btn" type="button" class="toggle-btn">Arbeit 6–8 Vocab</button>
+                <button id="hl-stretch-btn" type="button" class="toggle-btn">+1 Stretch Words</button>
+                <button id="hl-clear-btn" type="button" class="toggle-btn hidden">Clear</button>
+              </div>
+            </div>
+
+            <div id="story-body"></div>
+          </article>
+
+          <div class="story-nav">
+            <button id="prev-story-btn" type="button" class="pill-btn">← Previous Story</button>
+            <button id="next-story-btn" type="button" class="pill-btn">Next Story →</button>
+          </div>
+        </div>
+
+        <aside class="desktop-inspector">
+          <div id="inspector-desktop" class="card"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 100 Essential Verbs View -->
+    <section id="verbs-view" class="hidden">
+      <div class="hero">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <button id="verbs-back-btn" type="button" class="pill-btn" style="padding:5px 10px;font-size:12px;">← Library</button>
+          <span class="hero-tag" style="margin:0;">Verben-Lexikon • A1–A2</span>
+        </div>
+        <h1>100 Essential Verbs</h1>
+        <p>Tap any verb to expand its full <strong>Präsens</strong> conjugation table, <strong>Präteritum</strong>, <strong>Perfekt</strong> (with <code>haben</code>/<code>sein</code> badge), and a practical everyday sentence.</p>
+      </div>
+
+      <div class="verbs-controls">
+        <input id="verb-search-input" type="search" class="verb-search" placeholder="Search German infinitive, English meaning, or Perfekt (e.g. fahren, to buy, gesehen)..." />
+        <div id="verb-filter-bar" class="filter-bar" style="margin:0;">
+          <button type="button" class="filter-tab active" data-vfilter="all">All (100)</button>
+          <button type="button" class="filter-tab" data-vfilter="Core">Core (10)</button>
+          <button type="button" class="filter-tab" data-vfilter="Modal">Modal (6)</button>
+          <button type="button" class="filter-tab" data-vfilter="Regular">Regular (30)</button>
+          <button type="button" class="filter-tab" data-vfilter="Irregular">Irregular (24)</button>
+          <button type="button" class="filter-tab" data-vfilter="Separable">Separable (20)</button>
+          <button type="button" class="filter-tab" data-vfilter="Reflexive">Reflexive (10)</button>
+        </div>
+      </div>
+
+      <div id="verbs-count" class="story-meta" style="margin-bottom:12px;">Showing 100 of 100 verbs</div>
+      <div id="verbs-grid" class="verbs-grid"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Sheet Inspector -->
+  <div id="mobile-sheet-wrap" class="mobile-sheet-wrap">
+    <div id="inspector-mobile" class="mobile-sheet"></div>
+  </div>
+
+  <!-- Backdrop -->
+  <div id="backdrop" class="backdrop"></div>
+
+  <!-- Stories Selection Drawer -->
+  <aside id="stories-drawer" class="drawer left">
+    <div class="drawer-head">
+      <h2>Story Menu (10)</h2>
+      <button id="stories-close" type="button" class="icon-close">×</button>
+    </div>
+    <div id="stories-drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- Saved Words Drawer -->
+  <aside id="saved-drawer" class="drawer right">
+    <div class="drawer-head">
+      <h2>Saved Words</h2>
+      <button id="saved-close" type="button" class="icon-close">×</button>
+    </div>
+    <div id="saved-drawer-body" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <button id="export-saved-btn" type="button" class="sec-btn">Copy .txt</button>
+      <button id="clear-saved-btn" type="button" class="danger-btn">Clear All</button>
+    </div>
+  </aside>
+
+  <script>
+    const STORIES = [
+      // === BASIC (A1+) — 4 Stories ===
+      {
+        id: 1,
+        tier: "basic",
+        tierLabel: "Basic (A1+)",
+        title: "Der Plan, der schiefging",
+        subtitle: "A surprise meeting at a Lokal, heavy rain, late friends, and paying the bill.",
+        tag: "Social & Restaurant",
+        level: "A1+",
+        readTime: "3 min",
+        paragraphs: [
+          {
+            de: "Am Freitagabend wollte Lukas eine kleine Überraschung organisieren. Er hatte eine Anzeige im Internet gesehen: ein gemütliches Lokal mit einem großen Tisch, direkt neben einem kleinen Biergarten. Für den Ausflug hatte er sogar seinen Tandempartner eingeladen.",
+            en: "On Friday evening, Lukas wanted to organize a small surprise. He had seen an ad on the internet: a cozy pub with a big table, right next to a small beer garden. For the trip, he had even invited his tandem partner."
+          },
+          {
+            de: "Der Regen trommelte gegen die Fenster. „Hoffentlich sagen alle zu“, murmelte Lukas im Flur. Auf dem Regal lagen noch ein Formular für das Amt und ein Zettel mit der Adresse. Er war ein bisschen nervös.",
+            en: "The rain drummed against the windows. “Hopefully everyone says yes,” Lukas murmured in the hallway. On the shelf there were still a form for the public office and a note with the address. He was a bit nervous."
+          },
+          {
+            de: "Im Lokal war zuerst niemand da. Lukas setzte sich auf einen Sessel und wartete. Nach zwanzig Minuten klingelte sein Handy. „Leider habe ich heute keine Zeit“, schrieb Lena. Kurz darauf rief Markus an: Er stand vor der falschen Tür!",
+            en: "At first, nobody was in the pub. Lukas sat down in an armchair and waited. After twenty minutes, his phone rang. “Unfortunately, I don't have time today,” Lena wrote. Shortly after, Markus called: he was standing in front of the wrong door!"
+          },
+          {
+            de: "„Na toll“, dachte Lukas. „Jetzt habe ich keine Lust mehr.“ Doch dann ging die Tür auf. Die Kellnerin brachte eine Kanne Kaffee und eine Speisekarte. Hinter ihr standen Lena und Markus—nass, aber lachend!",
+            en: "“Oh great,” Lukas thought. “Now I don't feel like it anymore.” Yet then the door opened. The waitress brought a pot of coffee and a menu. Behind her stood Lena and Markus—wet, but laughing!"
+          },
+          {
+            de: "Der Abend wurde sehr schön. Sie bestellten eine Apfelsaftschorle, ein Schnitzel und Kuchen. Als die Rechnung kam, fragte Lukas: „Zusammen oder getrennt?“ Markus legte einen Schein auf den Tisch: „Stimmt so—das Trinkgeld geht heute auf mich.“",
+            en: "The evening turned out very nice. They ordered a sparkling apple juice, a schnitzel, and cake. When the bill came, Lukas asked: “Together or separately?” Markus laid a banknote on the table: “Keep the change—the tip is on me today.”"
+          }
+        ]
+      },
+      {
+        id: 2,
+        tier: "basic",
+        tierLabel: "Basic (A1+)",
+        title: "Das Paket beim Nachbarn",
+        subtitle: "An important package is left with a mysterious neighbor—ringing doorbells leads to friendship.",
+        tag: "Neighbors & Home",
+        level: "A1+",
+        readTime: "2 min",
+        paragraphs: [
+          {
+            de: "Neha wartete seit einer Woche auf ein wichtiges Paket. Endlich klebte ein kleiner Zettel an ihrem Briefkasten: „Abgegeben bei Nachbar Weber, 3. Stock.“",
+            en: "Neha had been waiting for a week for an important package. Finally a small note was stuck to her mailbox: “Delivered to neighbor Weber, 3rd floor.”"
+          },
+          {
+            de: "Sie ging die Treppe nach oben und klingelte. Niemand machte die Tür auf. Sie hörte aber leise Musik und klingelte noch einmal.",
+            en: "She walked up the stairs and rang the bell. Nobody opened the door. However, she heard quiet music and rang one more time."
+          },
+          {
+            de: "Ein großer Mann öffnete die Tür. Zuerst sah er sehr müde aus. Dann sah er Neha und lächelte: „Entschuldigung, ich hatte Kopfhörer auf!“ Er gab ihr das Paket.",
+            en: "A tall man opened the door. At first he looked very tired. Then he saw Neha and smiled: “Sorry, I had headphones on!” He gave her the package."
+          },
+          {
+            de: "„Möchten Sie einen Tee?“, fragte er freundlich. Neha sagte ja. So wurde aus einem Paket eine echte Nachbarschaftsfreundschaft.",
+            en: "“Would you like a tea?” he asked kindly. Neha said yes. That's how a package turned into a real neighborhood friendship."
+          }
+        ]
+      },
+      {
+        id: 3,
+        tier: "basic",
+        tierLabel: "Basic (A1+)",
+        title: "Überraschung auf dem Flohmarkt",
+        subtitle: "Bargaining at a weekend flea market—spotting a bad deal and finding a hidden gem.",
+        tag: "Shopping & Deals",
+        level: "A1+",
+        readTime: "2 min",
+        paragraphs: [
+          {
+            de: "Am Samstagmorgen ging Samir zum Flohmarkt im Park. Er brauchte einen Schreibtisch und ein gutes Fahrrad für die Uni. Die Sonne schien, und überall standen bunte Stände.",
+            en: "On Saturday morning, Samir went to the flea market in the park. He needed a desk and a good bicycle for university. The sun was shining, and colorful stalls stood everywhere."
+          },
+          {
+            de: "Ein Mann wollte sechzig Euro für ein Fahrrad. Samir sah das Fahrrad genau an: Es war nicht sicher! Er sagte höflich „Danke, nein“ und ging weiter.",
+            en: "A man wanted sixty euros for a bicycle. Samir looked at the bicycle closely: it was not safe! He politely said “Thanks, no” and walked on."
+          },
+          {
+            de: "Am letzten Stand sah er einen alten, schönen Tisch. „Wie viel kostet der?“, fragte Samir. „Vierzig Euro“, sagte die Frau. „Nehmen Sie dreißig? Ich hole ihn sofort ab.“",
+            en: "At the last stall he saw an old, nice table. “How much does it cost?” Samir asked. “Forty euros,” the woman said. “Will you take thirty? I'll pick it up right away.”"
+          },
+          {
+            de: "Sie sagte ja und gab ihm sogar eine kleine Lampe dazu. Samir war sehr glücklich über sein Schnäppchen!",
+            en: "She said yes and even gave him a small lamp on top. Samir was very happy about his bargain!"
+          }
+        ]
+      },
+      {
+        id: 4,
+        tier: "basic",
+        tierLabel: "Basic (A1+)",
+        title: "Weihnachtsmarkt ohne Bargeld",
+        subtitle: "Snow, glowing lights, 'nur Barzahlung', a quick ATM hunt, and warm Glühwein.",
+        tag: "Festivals & Winter",
+        level: "A1+",
+        readTime: "2 min",
+        paragraphs: [
+          {
+            de: "Im Dezember schneite es leise über dem Weihnachtsmarkt. Es roch nach Zimt und heißer Schokolade. Ananya bestellte eine Tasse Glühwein und einen Crêpe.",
+            en: "In December it snowed quietly over the Christmas market. It smelled of cinnamon and hot chocolate. Ananya ordered a cup of mulled wine and a crêpe."
+          },
+          {
+            de: "Sie zeigte ihre Karte, aber der Mann zeigte auf ein Schild: „Nur Barzahlung!“ Ananya wurde rot—sie hatte kein Bargeld in der Tasche.",
+            en: "She showed her card, but the man pointed to a sign: “Cash only!” Ananya turned red—she had no cash in her pocket."
+          },
+          {
+            de: "Sie rannte durch den Schnee zum nächsten Geldautomaten. Vor ihr standen fünf Leute in der Schlange. Ihre Finger waren eiskalt! Endlich bekam sie zwei Scheine.",
+            en: "She ran through the snow to the nearest ATM. In front of her stood five people in line. Her fingers were freezing cold! Finally she got two banknotes."
+          },
+          {
+            de: "Sie lief schnell zurück. Der Mann hatte ihren Glühwein sogar warm gehalten! Im Schnee schmeckte er wunderbar.",
+            en: "She ran back quickly. The man had even kept her mulled wine warm! In the snow it tasted wonderful."
+          }
+        ]
+      },
+
+      // === MEDIUM (A1+/A2) — 3 Stories ===
+      {
+        id: 5,
+        tier: "medium",
+        tierLabel: "Medium (A1+/A2)",
+        title: "Das WG-Casting",
+        subtitle: "A tense shared-flat interview with strict rules and suspiciously low rent.",
+        tag: "Housing & WG Life",
+        level: "A1+/A2",
+        readTime: "3 min",
+        paragraphs: [
+          {
+            de: "Seit zwei Wochen suchte Maya eine Wohnung in Ilmenau. Endlich sah sie eine Anzeige: ein helles Zimmer mit Schrank, Schreibtisch und Balkon, und die Miete war verdächtig günstig. Sie schrieb sofort eine Nachricht und wurde am selben Abend zum WG-Casting eingeladen.",
+            en: "For two weeks, Maya had been looking for an apartment in Ilmenau. Finally she saw an ad: a bright room with a wardrobe, desk, and balcony, and the rent was suspiciously cheap. She wrote a message immediately and was invited to a shared-flat interview that same evening."
+          },
+          {
+            de: "Im Flur hingen ein großer Putzplan und eine Liste mit zehn strengen Regeln. Die Mitbewohnerin Sophie schaute Maya ernst an: „Hier ist Ordnung sehr wichtig. Keine Musik nach 22 Uhr, und die Küche muss immer sauber sein.“ Maya nickte schnell, obwohl sie ein bisschen Angst hatte.",
+            en: "In the hallway hung a large cleaning schedule and a list of ten strict rules. Roommate Sophie looked at Maya seriously: “Order is very important here. No music after 10 pm, and the kitchen must always be clean.” Maya nodded quickly, even though she was a bit afraid."
+          },
+          {
+            de: "Dann fragte Maya vorsichtig nach dem Preis: „Warum ist die Miete so niedrig? Gibt es einen Nachteil?“ Sophie lachte plötzlich und öffnete die Tür zur Küche. Auf dem Herd stand ein Topf voller Nudeln, und am Tisch saßen zwei nette Nachbarn.",
+            en: "Then Maya asked carefully about the price: “Why is the rent so low? Is there a disadvantage?” Sophie suddenly laughed and opened the door to the kitchen. On the stove stood a pot full of pasta, and at the table sat two nice neighbors."
+          },
+          {
+            de: "„Der Test ist vorbei!“, sagte Sophie freundlich. „Die Wohnung gehört meinem Onkel, und er will nur ruhige Mieter. Du bist perfekt für unsere WG!“ Maya atmete tief aus und nahm einen Teller—das beste WG-Casting ihres Lebens.",
+            en: "“The test is over!” Sophie said kindly. “The apartment belongs to my uncle, and he only wants quiet tenants. You are perfect for our shared flat!” Maya exhaled deeply and took a plate—the best flat interview of her life."
+          }
+        ]
+      },
+      {
+        id: 6,
+        tier: "medium",
+        tierLabel: "Medium (A1+/A2)",
+        title: "Schichtwechsel im Café",
+        subtitle: "First student job shift: spilled coffee, an impatient guest, and a broken coffee machine.",
+        tag: "Student Job",
+        level: "A1+/A2",
+        readTime: "3 min",
+        paragraphs: [
+          {
+            de: "An ihrem ersten Arbeitstag im Café war Priya sehr aufgeregt. Sie trug eine schwarze Schürze und lernte schnell, wie die Kaffeemaschine funktioniert. Plötzlich wurde es voll, und fünf Gäste wollten gleichzeitig bestellen.",
+            en: "On her first workday at the café, Priya was very excited. She wore a black apron and quickly learned how the coffee machine works. Suddenly it got crowded, and five guests wanted to order at the same time."
+          },
+          {
+            de: "Ein ungeduldiger Gast tippte auf die Uhr. Priya wollte schnell eine Tasse bringen, doch sie stolperte leicht—und ein bisschen Kaffee landete auf dem Teller! Gleichzeitig blinkte die Kaffeemaschine rot und stoppte.",
+            en: "An impatient guest tapped on his watch. Priya wanted to bring a cup quickly, yet she stumbled slightly—and a bit of coffee landed on the plate! At the same time, the coffee machine blinked red and stopped."
+          },
+          {
+            de: "„Oh nein!“, flüsterte sie. Doch ihr Kollege Jonas blieb ganz entspannt. Er drückte eine versteckte Taste hinten an dem Gerät, und die Maschine summte wieder. Priya entschuldigte sich höflich beim Gast und brachte eine frische Kanne.",
+            en: "“Oh no!” she whispered. Yet her colleague Jonas stayed completely relaxed. He pressed a hidden button on the back of the device, and the machine hummed again. Priya apologized politely to the guest and brought a fresh pot."
+          },
+          {
+            de: "Am Ende trank der Gast seinen Kaffee mit einem Lächeln und ließ zwei Euro Trinkgeld da. „Guter Start!“, lobte Jonas. Priya war zwar fertig und müde, aber sehr stolz.",
+            en: "In the end, the guest drank his coffee with a smile and left two euros as a tip. “Good start!” Jonas praised. Priya was indeed exhausted and tired, but very proud."
+          }
+        ]
+      },
+      {
+        id: 7,
+        tier: "medium",
+        tierLabel: "Medium (A1+/A2)",
+        title: "Ruhezeit um 22 Uhr",
+        subtitle: "Breaking German quiet hours on night one—an angry note and a diplomatic apology.",
+        tag: "Culture & Rules",
+        level: "A1+/A2",
+        readTime: "3 min",
+        paragraphs: [
+          {
+            de: "Endlich war der Umzug geschafft! In seiner ersten Nacht in der neuen Wohnung wollte Kabira feiern. Er spielte laut Musik und schob schwere Stühle über den Boden, bis es Mitternacht war.",
+            en: "Finally the move was done! On his first night in the new apartment, Kabira wanted to celebrate. He played loud music and pushed heavy chairs across the floor until it was midnight."
+          },
+          {
+            de: "Am nächsten Morgen klebte ein strenger Zettel an seiner Tür: „Bitte die Ruhezeit ab 22 Uhr beachten!“ Kabira bekam einen Schreck—in seinem Heimatland war es abends viel lauter.",
+            en: "The next morning a strict note was stuck to his door: “Please respect quiet hours starting at 10 pm!” Kabira got a fright—in his home country it was much louder in the evenings."
+          },
+          {
+            de: "Er überlegte kurz und kaufte frische Brötchen beim Bäcker. Damit klopfte er freundlich bei der Nachbarin unten. „Es tut mir sehr leid wegen gestern! Ich bin neu hier und habe die Regel nicht gewusst.“",
+            en: "He thought briefly and bought fresh bread rolls at the bakery. With them, he knocked kindly at the neighbor's door downstairs. “I am very sorry about yesterday! I am new here and didn't know the rule.”"
+          },
+          {
+            de: "Die Nachbarin war sofort überrascht und freute sich über die Brötchen. Sie gab ihm ihre Nummer und sagte: „Nächstes Mal einfach kurz Bescheid sagen, wenn Sie eine Party planen!“",
+            en: "The neighbor was immediately surprised and happy about the bread rolls. She gave him her number and said: “Next time just let me know briefly when you plan a party!”"
+          }
+        ]
+      },
+
+      // === INTERMEDIATE (A2) — 3 Stories ===
+      {
+        id: 8,
+        tier: "intermediate",
+        tierLabel: "Intermediate (A2)",
+        title: "Die verlorene Anmeldung",
+        subtitle: "Bureaucratic drama losing the registration document at the Bürgeramt.",
+        tag: "Bureaucracy & Amt",
+        level: "A2",
+        readTime: "3 min",
+        paragraphs: [
+          {
+            de: "Um 8:15 Uhr stand Rohan vor dem Bürgeramt, weil er in fünfzehn Minuten seinen Termin für die Anmeldung hatte. Als er seinen Rucksack öffnete, um das Formular herauszuholen, merkte er erschrocken, dass der blaue Ordner verschwunden war.",
+            en: "At 8:15 am, Rohan stood in front of the citizens' office because he had his appointment for registration in fifteen minutes. When he opened his backpack to pull out the form, he noticed in shock that the blue folder had disappeared."
+          },
+          {
+            de: "Sein Herz schlug sofort schneller, da er sich ohne die Unterschrift vom Vermieter nicht anmelden konnte. Im Wartezimmer war es laut, und ein strenger Beamter rief bereits die nächste Nummer auf.",
+            en: "His heart immediately beat faster, since he could not register without the signature from the landlord. It was loud in the waiting room, and a strict clerk was already calling out the next number."
+          },
+          {
+            de: "Rohan rannte zurück zum Empfang und erklärte sein Problem auf Deutsch. Die Frau hinter dem Schalter bemerkte seine Nervosität. „Kein Stress“, sagte sie ruhig. „Ich drucke ein neues Formular aus, und Ihr Vermieter kann es kurz per Foto schicken.“",
+            en: "Rohan ran back to the reception and explained his problem in German. The woman behind the counter noticed his nervousness. “No stress,” she said calmly. “I'll print out a new form, and your landlord can quickly send it by photo.”"
+          },
+          {
+            de: "Zwei Minuten später kam das Foto auf seinem Handy an. Der Beamte lächelte sogar kurz, als er Rohan den Stempel gab. Mit der Anmeldung in der Hand fühlte er sich endlich richtig willkommen in Deutschland.",
+            en: "Two minutes later the photo arrived on his phone. The clerk even smiled briefly when he gave Rohan the stamp. With the registration in his hand, he finally felt truly welcome in Germany."
+          }
+        ]
+      },
+      {
+        id: 9,
+        tier: "intermediate",
+        tierLabel: "Intermediate (A2)",
+        title: "Zug verpasst in Erfurt",
+        subtitle: "Missed train chaos in Erfurt on the way to an important appointment.",
+        tag: "Travel & Bahn",
+        level: "A2",
+        readTime: "3 min",
+        paragraphs: [
+          {
+            de: "Der Bahnsteig in Erfurt war eiskalt, während Aarav auf den Regionalzug nach Weimar wartete. Plötzlich ertönte eine Durchsage: „Achtung! Gleiswechsel! Der Zug fährt heute ausnahmsweise von Gleis acht ab.“",
+            en: "The platform in Erfurt was freezing cold while Aarav was waiting for the regional train to Weimar. Suddenly an announcement sounded: “Attention! Track change! Today the train departs exceptionally from track eight.”"
+          },
+          {
+            de: "Aarav griff nach seinem Koffer und rannte die Treppe hinunter, damit er den Anschluss noch erreichte. Genau als er oben auf Gleis acht ankam, schlossen sich die Türen—der Zug fuhr ohne ihn los, und obendrein ging sein Handy aus!",
+            en: "Aarav grabbed his suitcase and ran down the stairs so that he would still catch the connection. Just as he arrived up on track eight, the doors closed—the train departed without him, and on top of that his phone turned off!"
+          },
+          {
+            de: "Verzweifelt setzte er sich auf eine Bank, bis eine ältere Frau mit einem Hund ihn bemerkte. „Sie sehen verloren aus“, sagte sie freundlich. Sie schaute auf ihrem Handy nach der nächsten Verbindung und lieh ihm sogar ein Ladegerät aus ihrer Tasche.",
+            en: "Desperately he sat down on a bench until an older woman with a dog noticed him. “You look lost,” she said kindly. She checked the next connection on her phone and even lent him a charger from her bag."
+          },
+          {
+            de: "Dreißig Minuten später saßen beide im selben Zug nach Weimar, obwohl Aarav ursprünglich allein reisen wollte. Sie redeten über Reisen und Kaffee—eine Verspätung kann manchmal auch ein Glücksfall sein.",
+            en: "Thirty minutes later both sat in the same train to Weimar, although Aarav had originally wanted to travel alone. They talked about traveling and coffee—a delay can sometimes be a stroke of luck too."
+          }
+        ]
+      },
+      {
+        id: 10,
+        tier: "intermediate",
+        tierLabel: "Intermediate (A2)",
+        title: "Der letzte Termin beim Arzt",
+        subtitle: "Urgent last-minute doctor's appointment mix-up before an important exam.",
+        tag: "Health & Doctor",
+        level: "A2",
+        readTime: "3 min",
+        paragraphs: [
+          {
+            de: "Zwei Tage vor der großen Prüfung bekam Elena plötzlich hohes Fieber. Weil sie keinen Tag verlieren wollte, rief sie früh morgens in einer Arztpraxis an und bekam den allerletzten freien Termin um elf Uhr.",
+            en: "Two days before the big exam, Elena suddenly got a high fever. Because she didn't want to lose a day, she called a doctor's office early in the morning and got the very last free appointment at eleven o'clock."
+          },
+          {
+            de: "Am Empfang fragte die Assistentin nach ihrer Krankenkassenkarte, worauf Elena panisch in ihrer Jacke suchte. Zu ihrem Schreck hatte sie nur ihren Pass dabei! „Ohne Karte ist es schwierig“, sagte die Assistentin zunächst.",
+            en: "At the reception, the assistant asked for her health insurance card, whereupon Elena searched frantically in her jacket. To her horror, she only had her passport with her! “Without the card it is difficult,” the assistant said at first."
+          },
+          {
+            de: "Zum Glück fand Elena die digitale Bestätigung ihrer Versicherung als PDF auf dem Handy, sodass sie doch ins Behandlungszimmer gehen durfte. Der Arzt hörte ihre Lunge ab und schrieb ein Rezept für Medikamente aus.",
+            en: "Luckily, Elena found the digital confirmation of her insurance as a PDF on her phone, so that she was allowed to go into the treatment room after all. The doctor listened to her lungs and wrote out a prescription for medication."
+          },
+          {
+            de: "Nachdem sie in der Apotheke Tee und Tabletten abgeholt hatte, brachte sie das offizielle Attest zur Universität. Später konnte sie die Prüfung völlig gesund nachholen.",
+            en: "After she had picked up tea and tablets at the pharmacy, she brought the official doctor's note to the university. Later she was able to retake the exam completely healthy."
+          }
+        ]
+      }
+    ];
+
+    const DICT = {
+      "am": { base: "an dem", en: "on (the) / at (the)", cat: "Prep. + Art.", tag: "core", note: "Contraction of 'an' + 'dem' (dative)." },
+      "im": { base: "in dem", en: "in the", cat: "Prep. + Art.", tag: "core", note: "Contraction of 'in' + 'dem' (dative)." },
+      "zum": { base: "zu dem", en: "to the", cat: "Prep. + Art.", tag: "core", note: "Contraction of 'zu' + 'dem' (dative)." },
+      "zur": { base: "zu der", en: "to the (fem.)", cat: "Prep. + Art.", tag: "core", note: "Contraction of 'zu' + 'der' (dative)." },
+      "beim": { base: "bei dem", en: "at the / with the", cat: "Prep. + Art.", tag: "core", note: "Contraction of 'bei' + 'dem' (dative)." },
+      "der": { base: "der", en: "the (masc.)", cat: "Article", tag: "core" },
+      "die": { base: "die", en: "the (fem./pl.)", cat: "Article", tag: "core" },
+      "das": { base: "das", en: "the (neut.)", cat: "Article", tag: "core" },
+      "den": { base: "der (acc.)", en: "the (acc. masc.)", cat: "Article", tag: "core" },
+      "dem": { base: "der/das (dat.)", en: "the (dative)", cat: "Article", tag: "core" },
+      "ein": { base: "ein", en: "a / an", cat: "Article", tag: "core" },
+      "eine": { base: "eine", en: "a / an (fem.)", cat: "Article", tag: "core" },
+      "einen": { base: "ein (acc.)", en: "a / an (acc. masc.)", cat: "Article", tag: "core" },
+      "einem": { base: "ein (dat.)", en: "a / an (dative)", cat: "Article", tag: "core" },
+      "und": { base: "und", en: "and", cat: "Conjunction", tag: "core" },
+      "oder": { base: "oder", en: "or", cat: "Conjunction", tag: "core" },
+      "aber": { base: "aber", en: "but", cat: "Conjunction", tag: "core" },
+      "doch": { base: "doch", en: "yet / however / after all", cat: "Arbeit 6–8", tag: "arbeit", note: "Contradicts a negative or adds emphasis." },
+      "weil": { base: "weil", en: "because", cat: "Conjunction", tag: "core", note: "Sends the conjugated verb to the end." },
+      "obwohl": { base: "obwohl", en: "although / even though", cat: "+1 Stretch", tag: "stretch", note: "Sends the conjugated verb to the end." },
+      "während": { base: "während", en: "while / during", cat: "+1 Stretch", tag: "stretch" },
+      "als": { base: "als", en: "when (past event)", cat: "+1 Stretch", tag: "stretch", note: "Used for a single event in the past." },
+      "wenn": { base: "wenn", en: "if / when", cat: "Conjunction", tag: "core" },
+      "mit": { base: "mit", en: "with", cat: "Preposition", tag: "core", note: "Always takes dative." },
+      "für": { base: "für", en: "for", cat: "Preposition", tag: "core", note: "Always takes accusative." },
+      "auf": { base: "auf", en: "on / onto", cat: "Preposition", tag: "core" },
+      "in": { base: "in", en: "in / into", cat: "Preposition", tag: "core" },
+      "an": { base: "an", en: "at / on", cat: "Preposition", tag: "core" },
+      "bei": { base: "bei", en: "at / near", cat: "Preposition", tag: "core" },
+      "von": { base: "von", en: "from / of", cat: "Preposition", tag: "core" },
+      "vor": { base: "vor", en: "in front of / before", cat: "Preposition", tag: "core" },
+      "nach": { base: "nach", en: "after / to", cat: "Preposition", tag: "core" },
+      "seit": { base: "seit", en: "since / for", cat: "Preposition", tag: "core" },
+      "über": { base: "über", en: "over / about", cat: "Preposition", tag: "core" },
+      "neben": { base: "neben", en: "next to / beside", cat: "Arbeit 6–8", tag: "arbeit" },
+      "hinter": { base: "hinter", en: "behind", cat: "Preposition", tag: "core" },
+      "gegen": { base: "gegen", en: "against", cat: "Preposition", tag: "core" },
+      "ohne": { base: "ohne", en: "without", cat: "Preposition", tag: "core", note: "Always takes accusative." },
+      "nicht": { base: "nicht", en: "not", cat: "Adverb", tag: "core" },
+      "kein": { base: "kein", en: "no / not any", cat: "Article", tag: "core" },
+      "keine": { base: "keine", en: "no / not any", cat: "Article", tag: "core" },
+      "keinen": { base: "kein (acc.)", en: "no / not any", cat: "Article", tag: "core" },
+      "ich": { base: "ich", en: "I", cat: "Pronoun", tag: "core" },
+      "du": { base: "du", en: "you (informal)", cat: "Pronoun", tag: "core" },
+      "er": { base: "er", en: "he", cat: "Pronoun", tag: "core" },
+      "sie": { base: "sie", en: "she / they / you (formal)", cat: "Pronoun", tag: "core" },
+      "es": { base: "es", en: "it", cat: "Pronoun", tag: "core" },
+      "wir": { base: "wir", en: "we", cat: "Pronoun", tag: "core" },
+      "mich": { base: "ich (acc.)", en: "me", cat: "Pronoun", tag: "core" },
+      "sich": { base: "sich", en: "himself / herself / themselves", cat: "Reflexive", tag: "core" },
+      "uns": { base: "wir (acc./dat.)", en: "us / ourselves", cat: "Pronoun", tag: "core" },
+      "ihm": { base: "er (dat.)", en: "him (dative)", cat: "Pronoun", tag: "core" },
+      "ihr": { base: "sie (dat.) / ihr", en: "her / their", cat: "Pronoun", tag: "core" },
+      "war": { base: "sein", en: "was", cat: "Verb (past)", tag: "core" },
+      "waren": { base: "sein", en: "were", cat: "Verb (past)", tag: "core" },
+      "hatte": { base: "haben", en: "had", cat: "Verb (past)", tag: "core" },
+      "hatten": { base: "haben", en: "had (plural)", cat: "Verb (past)", tag: "core" },
+      "wollte": { base: "wollen", en: "wanted", cat: "Verb (past)", tag: "core" },
+      "wollten": { base: "wollen", en: "wanted (plural)", cat: "Verb (past)", tag: "core" },
+      "konnte": { base: "können", en: "could", cat: "Verb (past)", tag: "core" },
+      "wurde": { base: "werden", en: "became / turned out", cat: "Arbeit 6–8", tag: "arbeit" },
+      "gab": { base: "geben", en: "gave", cat: "Verb (past)", tag: "core" },
+      "kam": { base: "kommen", en: "came", cat: "Verb (past)", tag: "core" },
+      "ging": { base: "gehen", en: "went", cat: "Verb (past)", tag: "core" },
+      "stand": { base: "stehen", en: "stood", cat: "Arbeit 6–8", tag: "arbeit" },
+      "standen": { base: "stehen", en: "stood (plural)", cat: "Arbeit 6–8", tag: "arbeit" },
+      "sah": { base: "sehen", en: "saw", cat: "Verb (past)", tag: "core" },
+      "sagte": { base: "sagen", en: "said", cat: "Verb (past)", tag: "core" },
+      "fragte": { base: "fragen", en: "asked", cat: "Verb (past)", tag: "core" },
+      "lachte": { base: "lachen", en: "laughed", cat: "Verb (past)", tag: "core" },
+      "lächelte": { base: "lächeln", en: "smiled", cat: "+1 Stretch", tag: "stretch" },
+      "dachte": { base: "denken", en: "thought", cat: "Verb (past)", tag: "core" },
+      "schrieb": { base: "schreiben", en: "wrote", cat: "Verb (past)", tag: "core" },
+      "brachte": { base: "bringen", en: "brought", cat: "Arbeit 6–8", tag: "arbeit" },
+      "rief": { base: "an|rufen / rufen", en: "called", cat: "Arbeit 6–8", tag: "arbeit" },
+      "überraschung": { base: "die Überraschung, -en", en: "surprise", cat: "Arbeit 6–8", tag: "arbeit" },
+      "organisieren": { base: "organisieren", en: "to organize", cat: "Arbeit 6–8", tag: "arbeit" },
+      "anzeige": { base: "die Anzeige, -n", en: "advertisement / ad", cat: "Arbeit 6–8", tag: "arbeit" },
+      "internet": { base: "das Internet", en: "internet", cat: "Arbeit 6–8", tag: "arbeit" },
+      "gemütliches": { base: "gemütlich", en: "cozy / comfortable", cat: "Arbeit 6–8", tag: "arbeit" },
+      "lokal": { base: "das Lokal, -e", en: "pub / local restaurant", cat: "Arbeit 6–8", tag: "arbeit" },
+      "biergarten": { base: "der Biergarten, -gärten", en: "beer garden", cat: "Arbeit 6–8", tag: "arbeit" },
+      "ausflug": { base: "der Ausflug, Ausflüge", en: "short trip / excursion", cat: "Arbeit 6–8", tag: "arbeit" },
+      "tandempartner": { base: "der Tandempartner, -", en: "language exchange partner", cat: "Arbeit 6–8", tag: "arbeit" },
+      "eingeladen": { base: "ein|laden", en: "invited", cat: "Arbeit 6–8", tag: "arbeit" },
+      "regen": { base: "der Regen", en: "rain", cat: "Arbeit 6–8", tag: "arbeit" },
+      "trommelte": { base: "trommeln", en: "drummed / pattered", cat: "+1 Stretch", tag: "stretch" },
+      "hoffentlich": { base: "hoffentlich", en: "hopefully", cat: "Arbeit 6–8", tag: "arbeit" },
+      "sagen": { base: "zu|sagen / sagen", en: "say (to accept with 'zu')", cat: "Arbeit 6–8", tag: "arbeit" },
+      "zu": { base: "zu|sagen", en: "prefix of 'zu|sagen' (to agree)", cat: "Arbeit 6–8", tag: "arbeit" },
+      "murmelte": { base: "murmeln", en: "murmured / mumbled", cat: "+1 Stretch", tag: "stretch" },
+      "flur": { base: "der Flur, -e", en: "hallway / corridor", cat: "Arbeit 6–8", tag: "arbeit" },
+      "regal": { base: "das Regal, -e", en: "shelf / rack", cat: "Arbeit 6–8", tag: "arbeit" },
+      "formular": { base: "das Formular, -e", en: "form (document)", cat: "Arbeit 6–8", tag: "arbeit" },
+      "amt": { base: "das Amt, Ämter", en: "public office / agency", cat: "Arbeit 6–8", tag: "arbeit" },
+      "zettel": { base: "der Zettel, -", en: "note / slip of paper", cat: "+1 Stretch", tag: "stretch" },
+      "zunächst": { base: "zunächst", en: "at first / initially", cat: "+1 Stretch", tag: "stretch" },
+      "sessel": { base: "der Sessel, -", en: "armchair", cat: "Arbeit 6–8", tag: "arbeit" },
+      "wartete": { base: "warten", en: "waited", cat: "Arbeit 6–8", tag: "arbeit" },
+      "leider": { base: "leider", en: "unfortunately", cat: "Arbeit 6–8", tag: "arbeit" },
+      "wohnung": { base: "die Wohnung, -en", en: "apartment / flat", cat: "Arbeit 6–8", tag: "arbeit" },
+      "toll": { base: "toll", en: "great (here sarcastic)", cat: "Arbeit 6–8", tag: "arbeit" },
+      "lust": { base: "die Lust", en: "desire / mood ('keine Lust')", cat: "Arbeit 6–8", tag: "arbeit" },
+      "kellnerin": { base: "die Kellnerin, -nen", en: "waitress", cat: "Arbeit 6–8", tag: "arbeit" },
+      "kanne": { base: "die Kanne, -n", en: "jug / pot", cat: "Arbeit 6–8", tag: "arbeit" },
+      "speisekarte": { base: "die Speisekarte, -n", en: "menu", cat: "Arbeit 6–8", tag: "arbeit" },
+      "nass": { base: "nass", en: "wet", cat: "+1 Stretch", tag: "stretch" },
+      "bestellten": { base: "bestellen", en: "ordered", cat: "Arbeit 6–8", tag: "arbeit" },
+      "apfelsaftschorle": { base: "die Apfelsaftschorle, -n", en: "sparkling apple juice", cat: "Arbeit 6–8", tag: "arbeit" },
+      "schnitzel": { base: "das Schnitzel, -", en: "schnitzel (cutlet)", cat: "Arbeit 6–8", tag: "arbeit" },
+      "rechnung": { base: "die Rechnung, -en", en: "bill / check", cat: "Arbeit 6–8", tag: "arbeit" },
+      "zusammen": { base: "zusammen", en: "together", cat: "Arbeit 6–8", tag: "arbeit" },
+      "getrennt": { base: "getrennt", en: "separately", cat: "Arbeit 6–8", tag: "arbeit" },
+      "schein": { base: "der Schein, -e", en: "bill / banknote", cat: "+1 Stretch", tag: "stretch" },
+      "stimmt": { base: "Stimmt so!", en: "Keep the change! (with 'so')", cat: "Arbeit 6–8", tag: "arbeit" },
+      "trinkgeld": { base: "das Trinkgeld", en: "tip", cat: "Arbeit 6–8", tag: "arbeit" },
+      "schrank": { base: "der Schrank, Schränke", en: "wardrobe / cabinet", cat: "Arbeit 6–8", tag: "arbeit" },
+      "schreibtisch": { base: "der Schreibtisch, -e", en: "desk", cat: "Arbeit 6–8", tag: "arbeit" },
+      "balkon": { base: "der Balkon, -e/-s", en: "balcony", cat: "Arbeit 6–8", tag: "arbeit" },
+      "miete": { base: "die Miete, -n", en: "rent", cat: "Arbeit 6–8", tag: "arbeit" },
+      "verdächtig": { base: "verdächtig", en: "suspiciously", cat: "+1 Stretch", tag: "stretch" },
+      "günstig": { base: "günstig", en: "affordable / cheap", cat: "+1 Stretch", tag: "stretch" },
+      "strengen": { base: "streng", en: "strict", cat: "Arbeit 6–8", tag: "arbeit" },
+      "strenger": { base: "streng", en: "strict", cat: "Arbeit 6–8", tag: "arbeit" },
+      "nachteil": { base: "der Nachteil, -e", en: "disadvantage", cat: "Arbeit 6–8", tag: "arbeit" },
+      "herd": { base: "der Herd, -e", en: "stove", cat: "Arbeit 6–8", tag: "arbeit" },
+      "küche": { base: "die Küche, -n", en: "kitchen", cat: "Arbeit 6–8", tag: "arbeit" },
+      "nachbarn": { base: "der Nachbar, -n", en: "neighbors", cat: "Arbeit 6–8", tag: "arbeit" },
+      "nachbarin": { base: "die Nachbarin, -nen", en: "female neighbor", cat: "Arbeit 6–8", tag: "arbeit" },
+      "vorbei": { base: "vorbei", en: "over / past", cat: "Arbeit 6–8", tag: "arbeit" },
+      "anmeldung": { base: "die Anmeldung, -en", en: "registration", cat: "Arbeit 6–8", tag: "arbeit" },
+      "anmelden": { base: "an|melden", en: "to register", cat: "Arbeit 6–8", tag: "arbeit" },
+      "unterschrift": { base: "die Unterschrift, -en", en: "signature", cat: "Arbeit 6–8", tag: "arbeit" },
+      "vermieter": { base: "der Vermieter, -", en: "landlord", cat: "+1 Stretch", tag: "stretch" },
+      "empfang": { base: "der Empfang", en: "reception", cat: "Arbeit 6–8", tag: "arbeit" },
+      "beamter": { base: "der Beamte, -n", en: "civil servant / clerk", cat: "+1 Stretch", tag: "stretch" },
+      "stempel": { base: "der Stempel, -", en: "stamp (official)", cat: "+1 Stretch", tag: "stretch" },
+      "willkommen": { base: "willkommen", en: "welcome", cat: "Arbeit 6–8", tag: "arbeit" },
+      "kaffeemaschine": { base: "die Kaffeemaschine, -n", en: "coffee machine", cat: "Arbeit 6–8", tag: "arbeit" },
+      "taste": { base: "die Taste, -n", en: "button / key", cat: "Arbeit 6–8", tag: "arbeit" },
+      "gerät": { base: "das Gerät, -e", en: "device / appliance", cat: "Arbeit 6–8", tag: "arbeit" },
+      "drückte": { base: "drücken", en: "pressed", cat: "Arbeit 6–8", tag: "arbeit" },
+      "teller": { base: "der Teller, -", en: "plate", cat: "Arbeit 6–8", tag: "arbeit" },
+      "fertig": { base: "fertig sein", en: "exhausted / finished", cat: "Arbeit 6–8", tag: "arbeit" },
+      "stolz": { base: "stolz", en: "proud", cat: "+1 Stretch", tag: "stretch" },
+      "bahnsteig": { base: "der Bahnsteig, -e", en: "train platform", cat: "+1 Stretch", tag: "stretch" },
+      "gleiswechsel": { base: "der Gleiswechsel, -", en: "track change", cat: "+1 Stretch", tag: "stretch" },
+      "durchsage": { base: "die Durchsage, -n", en: "announcement", cat: "+1 Stretch", tag: "stretch" },
+      "verspätung": { base: "die Verspätung, -en", en: "delay", cat: "+1 Stretch", tag: "stretch" },
+      "treppe": { base: "die Treppe, -n", en: "stairs", cat: "Arbeit 6–8", tag: "arbeit" },
+      "ladegerät": { base: "das Ladegerät, -e", en: "charger", cat: "+1 Stretch", tag: "stretch" },
+      "prüfung": { base: "die Prüfung, -en", en: "exam", cat: "+1 Stretch", tag: "stretch" },
+      "fieber": { base: "das Fieber", en: "fever", cat: "+1 Stretch", tag: "stretch" },
+      "krankenkassenkarte": { base: "die Krankenkassenkarte, -n", en: "health insurance card", cat: "+1 Stretch", tag: "stretch" },
+      "rezept": { base: "das Rezept, -e", en: "prescription", cat: "+1 Stretch", tag: "stretch" },
+      "attest": { base: "das Attest, -e", en: "doctor's note", cat: "+1 Stretch", tag: "stretch" },
+      "apotheke": { base: "die Apotheke, -n", en: "pharmacy", cat: "+1 Stretch", tag: "stretch" },
+      "paket": { base: "das Paket, -e", en: "package / parcel", cat: "+1 Stretch", tag: "stretch" },
+      "briefkasten": { base: "der Briefkasten, -kästen", en: "mailbox", cat: "+1 Stretch", tag: "stretch" },
+      "kopfhörer": { base: "der Kopfhörer, -", en: "headphones", cat: "+1 Stretch", tag: "stretch" },
+      "flohmarkt": { base: "der Flohmarkt, -märkte", en: "flea market", cat: "+1 Stretch", tag: "stretch" },
+      "schnäppchen": { base: "das Schnäppchen, -", en: "bargain / great deal", cat: "+1 Stretch", tag: "stretch" },
+      "lampe": { base: "die Lampe, -n", en: "lamp", cat: "Arbeit 6–8", tag: "arbeit" },
+      "ruhezeit": { base: "die Ruhezeit, -en", en: "quiet hours", cat: "+1 Stretch", tag: "stretch" },
+      "umzug": { base: "der Umzug, Umzüge", en: "move (to a new home)", cat: "+1 Stretch", tag: "stretch" },
+      "brötchen": { base: "das Brötchen, -", en: "bread roll", cat: "+1 Stretch", tag: "stretch" },
+      "weihnachtsmarkt": { base: "der Weihnachtsmarkt, -märkte", en: "Christmas market", cat: "+1 Stretch", tag: "stretch" },
+      "glühwein": { base: "der Glühwein", en: "mulled wine", cat: "+1 Stretch", tag: "stretch" },
+      "barzahlung": { base: "die Barzahlung, -en", en: "cash payment", cat: "+1 Stretch", tag: "stretch" },
+      "bargeld": { base: "das Bargeld", en: "cash", cat: "+1 Stretch", tag: "stretch" },
+      "geldautomaten": { base: "der Geldautomat, -en", en: "ATM / cash machine", cat: "+1 Stretch", tag: "stretch" },
+      "schlange": { base: "die Schlange, -n", en: "queue / line", cat: "+1 Stretch", tag: "stretch" }
+    };
+
+    const VERBS = [
+      // Core & Auxiliaries (10)
+      { inf: "sein", en: "to be", cat: "Core", aux: "sein", praes: ["bin", "bist", "ist", "sind", "seid", "sind"], praet: "war", perf: "ist gewesen", exDe: "Ich bin neu in Deutschland.", exEn: "I am new in Germany." },
+      { inf: "haben", en: "to have", cat: "Core", aux: "haben", praes: ["habe", "hast", "hat", "haben", "habt", "haben"], praet: "hatte", perf: "hat gehabt", exDe: "Hast du heute Zeit?", exEn: "Do you have time today?" },
+      { inf: "werden", en: "to become / will", cat: "Core", aux: "sein", praes: ["werde", "wirst", "wird", "werden", "werdet", "werden"], praet: "wurde", perf: "ist geworden", exDe: "Es wird heute kalt.", exEn: "It is getting cold today." },
+      { inf: "geben", en: "to give", cat: "Core", aux: "haben", praes: ["gebe", "gibst", "gibt", "geben", "gebt", "geben"], praet: "gab", perf: "hat gegeben", exDe: "Es gibt hier ein Café.", exEn: "There is a café here." },
+      { inf: "machen", en: "to do / make", cat: "Core", aux: "haben", praes: ["mache", "machst", "macht", "machen", "macht", "machen"], praet: "machte", perf: "hat gemacht", exDe: "Was machst du am Wochenende?", exEn: "What are you doing on the weekend?" },
+      { inf: "tun", en: "to do / act", cat: "Core", aux: "haben", praes: ["tue", "tust", "tut", "tun", "tut", "tun"], praet: "tat", perf: "hat getan", exDe: "Das tut mir leid!", exEn: "I am sorry about that!" },
+      { inf: "gehen", en: "to go / walk", cat: "Core", aux: "sein", praes: ["gehe", "gehst", "geht", "gehen", "geht", "gehen"], praet: "ging", perf: "ist gegangen", exDe: "Ich gehe zur Uni.", exEn: "I am going to university." },
+      { inf: "kommen", en: "to come", cat: "Core", aux: "sein", praes: ["komme", "kommst", "kommt", "kommen", "kommt", "kommen"], praet: "kam", perf: "ist gekommen", exDe: "Ich komme aus Nepal.", exEn: "I come from Nepal." },
+      { inf: "wissen", en: "to know (a fact)", cat: "Core", aux: "haben", praes: ["weiß", "weißt", "weiß", "wissen", "wisst", "wissen"], praet: "wusste", perf: "hat gewusst", exDe: "Ich weiß die Adresse nicht.", exEn: "I don't know the address." },
+      { inf: "kennen", en: "to know (person/place)", cat: "Core", aux: "haben", praes: ["kenne", "kennst", "kennt", "kennen", "kennt", "kennen"], praet: "kannte", perf: "hat gekannt", exDe: "Kennst du ein gutes Lokal?", exEn: "Do you know a good place?" },
+
+      // Modal Verbs (6)
+      { inf: "können", en: "can / to be able to", cat: "Modal", aux: "haben", praes: ["kann", "kannst", "kann", "können", "könnt", "können"], praet: "konnte", perf: "hat gekonnt", exDe: "Können wir zahlen?", exEn: "Can we pay?" },
+      { inf: "müssen", en: "must / to have to", cat: "Modal", aux: "haben", praes: ["muss", "musst", "muss", "müssen", "müsst", "müssen"], praet: "musste", perf: "hat gemusst", exDe: "Ich muss mich anmelden.", exEn: "I have to register." },
+      { inf: "dürfen", en: "may / to be allowed to", cat: "Modal", aux: "haben", praes: ["darf", "darfst", "darf", "dürfen", "dürft", "dürfen"], praet: "durfte", perf: "hat gedurft", exDe: "Darf ich hier sitzen?", exEn: "May I sit here?" },
+      { inf: "sollen", en: "should / supposed to", cat: "Modal", aux: "haben", praes: ["soll", "sollst", "soll", "sollen", "sollt", "sollen"], praet: "sollte", perf: "hat gesollt", exDe: "Wann soll ich kommen?", exEn: "When should I come?" },
+      { inf: "wollen", en: "to want to", cat: "Modal", aux: "haben", praes: ["will", "willst", "will", "wollen", "wollt", "wollen"], praet: "wollte", perf: "hat gewollt", exDe: "Ich wollte gestern anrufen.", exEn: "I wanted to call yesterday." },
+      { inf: "mögen", en: "to like", cat: "Modal", aux: "haben", praes: ["mag", "magst", "mag", "mögen", "mögt", "mögen"], praet: "mochte", perf: "hat gemocht", exDe: "Ich mag Kaffee sehr.", exEn: "I really like coffee." },
+
+      // Regular Everyday Verbs (30)
+      { inf: "arbeiten", en: "to work", cat: "Regular", aux: "haben", praes: ["arbeite", "arbeitest", "arbeitet", "arbeiten", "arbeitet", "arbeiten"], praet: "arbeitete", perf: "hat gearbeitet", exDe: "Sie arbeitet im Café.", exEn: "She works in the café." },
+      { inf: "wohnen", en: "to live / reside", cat: "Regular", aux: "haben", praes: ["wohne", "wohnst", "wohnt", "wohnen", "wohnt", "wohnen"], praet: "wohnte", perf: "hat gewohnt", exDe: "Ich wohne in einer WG.", exEn: "I live in a shared flat." },
+      { inf: "leben", en: "to live / be alive", cat: "Regular", aux: "haben", praes: ["lebe", "lebst", "lebt", "leben", "lebt", "leben"], praet: "lebte", perf: "hat gelebt", exDe: "Er lebt gern in Deutschland.", exEn: "He likes living in Germany." },
+      { inf: "lernen", en: "to learn / study", cat: "Regular", aux: "haben", praes: ["lerne", "lernst", "lernt", "lernen", "lernt", "lernen"], praet: "lernte", perf: "hat gelernt", exDe: "Wir lernen jeden Tag Deutsch.", exEn: "We learn German every day." },
+      { inf: "studieren", en: "to study (at university)", cat: "Regular", aux: "haben", praes: ["studiere", "studierst", "studiert", "studieren", "studiert", "studieren"], praet: "studierte", perf: "hat studiert", exDe: "Ich studiere Informatik.", exEn: "I study computer science." },
+      { inf: "fragen", en: "to ask", cat: "Regular", aux: "haben", praes: ["frage", "fragst", "fragt", "fragen", "fragt", "fragen"], praet: "fragte", perf: "hat gefragt", exDe: "Darf ich etwas fragen?", exEn: "May I ask something?" },
+      { inf: "antworten", en: "to answer", cat: "Regular", aux: "haben", praes: ["antworte", "antwortest", "antwortet", "antworten", "antwortet", "antworten"], praet: "antwortete", perf: "hat geantwortet", exDe: "Bitte antworten Sie schnell.", exEn: "Please reply quickly." },
+      { inf: "kaufen", en: "to buy", cat: "Regular", aux: "haben", praes: ["kaufe", "kaufst", "kauft", "kaufen", "kauft", "kaufen"], praet: "kaufte", perf: "hat gekauft", exDe: "Ich kaufe ein Fahrrad.", exEn: "I am buying a bicycle." },
+      { inf: "verkaufen", en: "to sell", cat: "Regular", aux: "haben", praes: ["verkaufe", "verkaufst", "verkauft", "verkaufen", "verkauft", "verkaufen"], praet: "verkaufte", perf: "hat verkauft", exDe: "Sie verkauft ihren Schreibtisch.", exEn: "She is selling her desk." },
+      { inf: "bezahlen", en: "to pay", cat: "Regular", aux: "haben", praes: ["bezahle", "bezahlst", "bezahlt", "bezahlen", "bezahlt", "bezahlen"], praet: "bezahlte", perf: "hat bezahlt", exDe: "Ich bezahle die Rechnung.", exEn: "I am paying the bill." },
+      { inf: "kosten", en: "to cost", cat: "Regular", aux: "haben", praes: ["koste", "kostest", "kostet", "kosten", "kostet", "kosten"], praet: "kostete", perf: "hat gekostet", exDe: "Wie viel kostet die Miete?", exEn: "How much does the rent cost?" },
+      { inf: "brauchen", en: "to need", cat: "Regular", aux: "haben", praes: ["brauche", "brauchst", "braucht", "brauchen", "braucht", "brauchen"], praet: "brauchte", perf: "hat gebraucht", exDe: "Ich brauche einen Termin.", exEn: "I need an appointment." },
+      { inf: "suchen", en: "to search / look for", cat: "Regular", aux: "haben", praes: ["suche", "suchst", "sucht", "suchen", "sucht", "suchen"], praet: "suchte", perf: "hat gesucht", exDe: "Ich suche eine Wohnung.", exEn: "I am looking for an apartment." },
+      { inf: "hören", en: "to hear / listen", cat: "Regular", aux: "haben", praes: ["höre", "hörst", "hört", "hören", "hört", "hören"], praet: "hörte", perf: "hat gehört", exDe: "Ich höre gern Musik.", exEn: "I like listening to music." },
+      { inf: "spielen", en: "to play", cat: "Regular", aux: "haben", praes: ["spiele", "spielst", "spielt", "spielen", "spielt", "spielen"], praet: "spielte", perf: "hat gespielt", exDe: "Wir spielen Fußball.", exEn: "We play football." },
+      { inf: "kochen", en: "to cook", cat: "Regular", aux: "haben", praes: ["koche", "kochst", "kocht", "kochen", "kocht", "kochen"], praet: "kochte", perf: "hat gekocht", exDe: "Heute koche ich Nudeln.", exEn: "Today I am cooking pasta." },
+      { inf: "putzen", en: "to clean", cat: "Regular", aux: "haben", praes: ["putze", "putzt", "putzt", "putzen", "putzt", "putzen"], praet: "putzte", perf: "hat geputzt", exDe: "Am Sonntag putzen wir die Küche.", exEn: "On Sunday we clean the kitchen." },
+      { inf: "öffnen", en: "to open", cat: "Regular", aux: "haben", praes: ["öffne", "öffnest", "öffnet", "öffnen", "öffnet", "öffnen"], praet: "öffnete", perf: "hat geöffnet", exDe: "Das Amt öffnet um 8 Uhr.", exEn: "The office opens at 8 o'clock." },
+      { inf: "zeigen", en: "to show", cat: "Regular", aux: "haben", praes: ["zeige", "zeigst", "zeigt", "zeigen", "zeigt", "zeigen"], praet: "zeigte", perf: "hat gezeigt", exDe: "Zeig mir das Foto!", exEn: "Show me the photo!" },
+      { inf: "erklären", en: "to explain", cat: "Regular", aux: "haben", praes: ["erkläre", "erklärst", "erklärt", "erklären", "erklärt", "erklären"], praet: "erklärte", perf: "hat erklärt", exDe: "Können Sie das erklären?", exEn: "Can you explain that?" },
+      { inf: "glauben", en: "to believe / think", cat: "Regular", aux: "haben", praes: ["glaube", "glaubst", "glaubt", "glauben", "glaubt", "glauben"], praet: "glaubte", perf: "hat geglaubt", exDe: "Ich glaube, er kommt gleich.", exEn: "I think he'll arrive soon." },
+      { inf: "meinen", en: "to mean / opine", cat: "Regular", aux: "haben", praes: ["meine", "meinst", "meint", "meinen", "meint", "meinen"], praet: "meinte", perf: "hat gemeint", exDe: "Was meinen Sie dazu?", exEn: "What do you think about that?" },
+      { inf: "hoffen", en: "to hope", cat: "Regular", aux: "haben", praes: ["hoffe", "hoffst", "hofft", "hoffen", "hofft", "hoffen"], praet: "hoffte", perf: "hat gehofft", exDe: "Ich hoffe, es klappt!", exEn: "I hope it works out!" },
+      { inf: "wünschen", en: "to wish", cat: "Regular", aux: "haben", praes: ["wünsche", "wünschst", "wünscht", "wünschen", "wünscht", "wünschen"], praet: "wünschte", perf: "hat gewünscht", exDe: "Ich wünsche dir viel Erfolg!", exEn: "I wish you much success!" },
+      { inf: "warten", en: "to wait", cat: "Regular", aux: "haben", praes: ["warte", "wartest", "wartet", "warten", "wartet", "warten"], praet: "wartete", perf: "hat gewartet", exDe: "Ich warte am Bahnhof.", exEn: "I am waiting at the station." },
+      { inf: "danken", en: "to thank", cat: "Regular", aux: "haben", praes: ["danke", "dankst", "dankt", "danken", "dankt", "danken"], praet: "dankte", perf: "hat gedankt", exDe: "Ich danke dir für die Hilfe.", exEn: "I thank you for the help." },
+      { inf: "lachen", en: "to laugh", cat: "Regular", aux: "haben", praes: ["lache", "lachst", "lacht", "lachen", "lacht", "lachen"], praet: "lachte", perf: "hat gelacht", exDe: "Alle lachen zusammen.", exEn: "Everyone laughs together." },
+      { inf: "buchen", en: "to book", cat: "Regular", aux: "haben", praes: ["buche", "buchst", "bucht", "buchen", "bucht", "buchen"], praet: "buchte", perf: "hat gebucht", exDe: "Ich buche ein Ticket.", exEn: "I am booking a ticket." },
+      { inf: "planen", en: "to plan", cat: "Regular", aux: "haben", praes: ["plane", "planst", "plant", "planen", "plant", "planen"], praet: "plante", perf: "hat geplant", exDe: "Wir planen einen Ausflug.", exEn: "We are planning a trip." },
+      { inf: "bestellen", en: "to order", cat: "Regular", aux: "haben", praes: ["bestelle", "bestellst", "bestellt", "bestellen", "bestellt", "bestellen"], praet: "bestellte", perf: "hat bestellt", exDe: "Ich möchte ein Wasser bestellen.", exEn: "I would like to order a water." },
+
+      // Irregular / Stem-Changing Verbs (24)
+      { inf: "sprechen", en: "to speak", cat: "Irregular", aux: "haben", praes: ["spreche", "sprichst", "spricht", "sprechen", "sprecht", "sprechen"], praet: "sprach", perf: "hat gesprochen", exDe: "Ich spreche ein bisschen Deutsch.", exEn: "I speak a little German." },
+      { inf: "lesen", en: "to read", cat: "Irregular", aux: "haben", praes: ["lese", "liest", "liest", "lesen", "lest", "lesen"], praet: "las", perf: "hat gelesen", exDe: "Sie liest eine Geschichte.", exEn: "She is reading a story." },
+      { inf: "sehen", en: "to see", cat: "Irregular", aux: "haben", praes: ["sehe", "siehst", "sieht", "sehen", "seht", "sehen"], praet: "sah", perf: "hat gesehen", exDe: "Ich sehe das Lokal.", exEn: "I see the pub." },
+      { inf: "fahren", en: "to drive / go (vehicle)", cat: "Irregular", aux: "sein", praes: ["fahre", "fährst", "fährt", "fahren", "fahrt", "fahren"], praet: "fuhr", perf: "ist gefahren", exDe: "Der Zug fährt nach Erfurt.", exEn: "The train goes to Erfurt." },
+      { inf: "laufen", en: "to run / walk", cat: "Irregular", aux: "sein", praes: ["laufe", "läufst", "läuft", "laufen", "lauft", "laufen"], praet: "lief", perf: "ist gelaufen", exDe: "Er läuft zum Bahnsteig.", exEn: "He runs to the platform." },
+      { inf: "schlafen", en: "to sleep", cat: "Irregular", aux: "haben", praes: ["schlafe", "schläfst", "schläft", "schlafen", "schlaft", "schlafen"], praet: "schlief", perf: "hat geschlafen", exDe: "Ich schlafe gern lange.", exEn: "I like sleeping late." },
+      { inf: "essen", en: "to eat", cat: "Irregular", aux: "haben", praes: ["esse", "isst", "isst", "essen", "esst", "essen"], praet: "aß", perf: "hat gegessen", exDe: "Wir essen ein Schnitzel.", exEn: "We eat a schnitzel." },
+      { inf: "trinken", en: "to drink", cat: "Irregular", aux: "haben", praes: ["trinke", "trinkst", "trinkt", "trinken", "trinkt", "trinken"], praet: "trank", perf: "hat getrunken", exDe: "Ich trinke Apfelsaftschorle.", exEn: "I drink sparkling apple juice." },
+      { inf: "nehmen", en: "to take", cat: "Irregular", aux: "haben", praes: ["nehme", "nimmst", "nimmt", "nehmen", "nehmt", "nehmen"], praet: "nahm", perf: "hat genommen", exDe: "Ich nehme den Bus.", exEn: "I am taking the bus." },
+      { inf: "helfen", en: "to help", cat: "Irregular", aux: "haben", praes: ["helfe", "hilfst", "hilft", "helfen", "helft", "helfen"], praet: "half", perf: "hat geholfen", exDe: "Kannst du mir helfen?", exEn: "Can you help me?" },
+      { inf: "treffen", en: "to meet", cat: "Irregular", aux: "haben", praes: ["treffe", "triffst", "trifft", "treffen", "trefft", "treffen"], praet: "traf", perf: "hat getroffen", exDe: "Ich treffe Lukas um 6 Uhr.", exEn: "I am meeting Lukas at 6 o'clock." },
+      { inf: "vergessen", en: "to forget", cat: "Irregular", aux: "haben", praes: ["vergesse", "vergisst", "vergisst", "vergessen", "vergesst", "vergessen"], praet: "vergaß", perf: "hat vergessen", exDe: "Ich habe die Karte vergessen.", exEn: "I forgot the card." },
+      { inf: "verlieren", en: "to lose", cat: "Irregular", aux: "haben", praes: ["verliere", "verlierst", "verliert", "verlieren", "verliert", "verlieren"], praet: "verlor", perf: "hat verloren", exDe: "Er hat seinen Pass verloren.", exEn: "He lost his passport." },
+      { inf: "beginnen", en: "to begin / start", cat: "Irregular", aux: "haben", praes: ["beginne", "beginnst", "beginnt", "beginnen", "beginnt", "beginnen"], praet: "begann", perf: "hat begonnen", exDe: "Der Kurs beginnt morgen.", exEn: "The course starts tomorrow." },
+      { inf: "bleiben", en: "to stay", cat: "Irregular", aux: "sein", praes: ["bleibe", "bleibst", "bleibt", "bleiben", "bleibt", "bleiben"], praet: "blieb", perf: "ist geblieben", exDe: "Ich bleibe heute zu Hause.", exEn: "I am staying home today." },
+      { inf: "bringen", en: "to bring", cat: "Irregular", aux: "haben", praes: ["bringe", "bringst", "bringt", "bringen", "bringt", "bringen"], praet: "brachte", perf: "hat gebracht", exDe: "Die Kellnerin bringt Kaffee.", exEn: "The waitress brings coffee." },
+      { inf: "denken", en: "to think", cat: "Irregular", aux: "haben", praes: ["denke", "denkst", "denkt", "denken", "denkt", "denken"], praet: "dachte", perf: "hat gedacht", exDe: "Was denkst du darüber?", exEn: "What do you think about it?" },
+      { inf: "fliegen", en: "to fly", cat: "Irregular", aux: "sein", praes: ["fliege", "fliegst", "fliegt", "fliegen", "fliegt", "fliegen"], praet: "flog", perf: "ist geflogen", exDe: "Ich fliege nach Frankfurt.", exEn: "I am flying to Frankfurt." },
+      { inf: "liegen", en: "to lie (flat)", cat: "Irregular", aux: "haben", praes: ["liege", "liegst", "liegt", "liegen", "liegt", "liegen"], praet: "lag", perf: "hat gelegen", exDe: "Der Zettel liegt auf dem Regal.", exEn: "The note is lying on the shelf." },
+      { inf: "sitzen", en: "to sit", cat: "Irregular", aux: "haben", praes: ["sitze", "sitzt", "sitzt", "sitzen", "sitzt", "sitzen"], praet: "saß", perf: "hat gesessen", exDe: "Wir sitzen am Fenster.", exEn: "We are sitting by the window." },
+      { inf: "stehen", en: "to stand", cat: "Irregular", aux: "haben", praes: ["stehe", "stehst", "steht", "stehen", "steht", "stehen"], praet: "stand", perf: "hat gestanden", exDe: "Der Tisch steht im Flur.", exEn: "The table stands in the hallway." },
+      { inf: "verstehen", en: "to understand", cat: "Irregular", aux: "haben", praes: ["verstehe", "verstehst", "versteht", "verstehen", "versteht", "verstehen"], praet: "verstand", perf: "hat verstanden", exDe: "Ich verstehe alles gut.", exEn: "I understand everything well." },
+      { inf: "schreiben", en: "to write", cat: "Irregular", aux: "haben", praes: ["schreibe", "schreibst", "schreibt", "schreiben", "schreibt", "schreiben"], praet: "schrieb", perf: "hat geschrieben", exDe: "Sie schreibt eine E-Mail.", exEn: "She is writing an email." },
+      { inf: "finden", en: "to find", cat: "Irregular", aux: "haben", praes: ["finde", "findest", "findet", "finden", "findet", "finden"], praet: "fand", perf: "hat gefunden", exDe: "Ich finde die Wohnung toll.", exEn: "I find the apartment great." },
+
+      // Separable Verbs (20)
+      { inf: "auf|stehen", en: "to get up", cat: "Separable", aux: "sein", praes: ["stehe auf", "stehst auf", "steht auf", "stehen auf", "steht auf", "stehen auf"], praet: "stand auf", perf: "ist aufgestanden", exDe: "Ich stehe um 7 Uhr auf.", exEn: "I get up at 7 o'clock." },
+      { inf: "ein|kaufen", en: "to go shopping", cat: "Separable", aux: "haben", praes: ["kaufe ein", "kaufst ein", "kauft ein", "kaufen ein", "kauft ein", "kaufen ein"], praet: "kaufte ein", perf: "hat eingekauft", exDe: "Wir kaufen im Supermarkt ein.", exEn: "We shop at the supermarket." },
+      { inf: "an|rufen", en: "to call (on the phone)", cat: "Separable", aux: "haben", praes: ["rufe an", "rufst an", "ruft an", "rufen an", "ruft an", "rufen an"], praet: "rief an", perf: "hat angerufen", exDe: "Ich rufe dich später an.", exEn: "I'll call you later." },
+      { inf: "ab|holen", en: "to pick up", cat: "Separable", aux: "haben", praes: ["hole ab", "holst ab", "holt ab", "holen ab", "holt ab", "holen ab"], praet: "holte ab", perf: "hat abgeholt", exDe: "Ich hole den Tisch sofort ab.", exEn: "I'll pick up the table right away." },
+      { inf: "an|kommen", en: "to arrive", cat: "Separable", aux: "sein", praes: ["komme an", "kommst an", "kommt an", "kommen an", "kommt an", "kommen an"], praet: "kam an", perf: "ist angekommen", exDe: "Der Zug kommt pünktlich an.", exEn: "The train arrives on time." },
+      { inf: "ab|fahren", en: "to depart", cat: "Separable", aux: "sein", praes: ["fahre ab", "fährst ab", "fährt ab", "fahren ab", "fahrt ab", "fahren ab"], praet: "fuhr ab", perf: "ist abgefahren", exDe: "Wann fährt der Bus ab?", exEn: "When does the bus depart?" },
+      { inf: "ein|steigen", en: "to get on / board", cat: "Separable", aux: "sein", praes: ["steige ein", "steigst ein", "steigt ein", "steigen ein", "steigt ein", "steigen ein"], praet: "stieg ein", perf: "ist eingestiegen", exDe: "Steigen Sie schnell ein!", exEn: "Get on quickly!" },
+      { inf: "aus|steigen", en: "to get off", cat: "Separable", aux: "sein", praes: ["steige aus", "steigst aus", "steigt aus", "steigen aus", "steigt aus", "steigen aus"], praet: "stieg aus", perf: "ist ausgestiegen", exDe: "Wir steigen in Erfurt aus.", exEn: "We get off in Erfurt." },
+      { inf: "um|steigen", en: "to transfer / change trains", cat: "Separable", aux: "sein", praes: ["steige um", "steigst um", "steigt um", "steigen um", "steigt um", "steigen um"], praet: "stieg um", perf: "ist umgestiegen", exDe: "Du musst hier umsteigen.", exEn: "You have to transfer here." },
+      { inf: "ein|laden", en: "to invite", cat: "Separable", aux: "haben", praes: ["lade ein", "lädst ein", "lädt ein", "laden ein", "ladet ein", "laden ein"], praet: "lud ein", perf: "hat eingeladen", exDe: "Lukas lädt alle Freunde ein.", exEn: "Lukas invites all his friends." },
+      { inf: "ab|sagen", en: "to cancel", cat: "Separable", aux: "haben", praes: ["sage ab", "sagst ab", "sagt ab", "sagen ab", "sagt ab", "sagen ab"], praet: "sagte ab", perf: "hat abgesagt", exDe: "Leider muss ich absagen.", exEn: "Unfortunately I have to cancel." },
+      { inf: "zu|sagen", en: "to accept / agree", cat: "Separable", aux: "haben", praes: ["sage zu", "sagst zu", "sagt zu", "sagen zu", "sagt zu", "sagen zu"], praet: "sagte zu", perf: "hat zugesagt", exDe: "Hoffentlich sagen alle zu!", exEn: "Hopefully everyone says yes!" },
+      { inf: "an|fangen", en: "to begin / start", cat: "Separable", aux: "haben", praes: ["fange an", "fängst an", "fängt an", "fangen an", "fangt an", "fangen an"], praet: "fing an", perf: "hat angefangen", exDe: "Die Prüfung fängt um 9 Uhr an.", exEn: "The exam starts at 9 o'clock." },
+      { inf: "auf|hören", en: "to stop / quit", cat: "Separable", aux: "haben", praes: ["höre auf", "hörst auf", "hört auf", "hören auf", "hört auf", "hören auf"], praet: "hörte auf", perf: "hat aufgehört", exDe: "Der Regen hört endlich auf.", exEn: "The rain is finally stopping." },
+      { inf: "mit|bringen", en: "to bring along", cat: "Separable", aux: "haben", praes: ["bringe mit", "bringst mit", "bringt mit", "bringen mit", "bringt mit", "bringen mit"], praet: "brachte mit", perf: "hat mitgebracht", exDe: "Ich bringe Kuchen mit.", exEn: "I am bringing cake along." },
+      { inf: "mit|kommen", en: "to come along", cat: "Separable", aux: "sein", praes: ["komme mit", "kommst mit", "kommt mit", "kommen mit", "kommt mit", "kommen mit"], praet: "kam mit", perf: "ist mitgekommen", exDe: "Kommst du heute mit?", exEn: "Are you coming along today?" },
+      { inf: "vor|stellen", en: "to introduce", cat: "Separable", aux: "haben", praes: ["stelle vor", "stellst vor", "stellt vor", "stellen vor", "stellt vor", "stellen vor"], praet: "stellte vor", perf: "hat vorgestellt", exDe: "Ich stelle dir meinen Freund vor.", exEn: "I introduce my friend to you." },
+      { inf: "zu|machen", en: "to close / shut", cat: "Separable", aux: "haben", praes: ["mache zu", "machst zu", "macht zu", "machen zu", "macht zu", "machen zu"], praet: "machte zu", perf: "hat zugemacht", exDe: "Mach bitte die Tür zu.", exEn: "Please close the door." },
+      { inf: "auf|machen", en: "to open up", cat: "Separable", aux: "haben", praes: ["mache auf", "machst auf", "macht auf", "machen auf", "macht auf", "machen auf"], praet: "machte auf", perf: "hat aufgemacht", exDe: "Kannst du das Fenster aufmachen?", exEn: "Can you open the window?" },
+      { inf: "fern|sehen", en: "to watch TV", cat: "Separable", aux: "haben", praes: ["sehe fern", "siehst fern", "sieht fern", "sehen fern", "seht fern", "sehen fern"], praet: "sah fern", perf: "hat ferngesehen", exDe: "Abends sehe ich selten fern.", exEn: "In the evening I rarely watch TV." },
+
+      // Reflexive & Daily Life (10)
+      { inf: "sich freuen", en: "to be happy / look forward", cat: "Reflexive", aux: "haben", praes: ["freue mich", "freust dich", "freut sich", "freuen uns", "freut euch", "freuen sich"], praet: "freute sich", perf: "hat sich gefreut", exDe: "Ich freue mich auf Deutschland!", exEn: "I am looking forward to Germany!" },
+      { inf: "sich setzen", en: "to sit down", cat: "Reflexive", aux: "haben", praes: ["setze mich", "setzt dich", "setzt sich", "setzen uns", "setzt euch", "setzen sich"], praet: "setzte sich", perf: "hat sich gesetzt", exDe: "Bitte setzen Sie sich!", exEn: "Please sit down!" },
+      { inf: "sich fühlen", en: "to feel", cat: "Reflexive", aux: "haben", praes: ["fühle mich", "fühlst dich", "fühlt sich", "fühlen uns", "fühlt euch", "fühlen sich"], praet: "fühlte sich", perf: "hat sich gefühlt", exDe: "Ich fühle mich heute gut.", exEn: "I feel good today." },
+      { inf: "sich treffen", en: "to meet up (with each other)", cat: "Reflexive", aux: "haben", praes: ["treffe mich", "triffst dich", "trifft sich", "treffen uns", "trefft euch", "treffen sich"], praet: "traf sich", perf: "hat sich getroffen", exDe: "Wir treffen uns im Park.", exEn: "We meet up in the park." },
+      { inf: "sich kümmern", en: "to take care of", cat: "Reflexive", aux: "haben", praes: ["kümmere mich", "kümmerst dich", "kümmert sich", "kümmern uns", "kümmert euch", "kümmern sich"], praet: "kümmerte sich", perf: "hat sich gekümmert", exDe: "Ich kümmere mich darum.", exEn: "I will take care of it." },
+      { inf: "sich erinnern", en: "to remember", cat: "Reflexive", aux: "haben", praes: ["erinnere mich", "erinnerst dich", "erinnert sich", "erinnern uns", "erinnert euch", "erinnern sich"], praet: "erinnerte sich", perf: "hat sich erinnert", exDe: "Erinnerst du dich an das Wort?", exEn: "Do you remember the word?" },
+      { inf: "sich beeilen", en: "to hurry", cat: "Reflexive", aux: "haben", praes: ["beeile mich", "beeilst dich", "beeilt sich", "beeilen uns", "beeilt euch", "beeilen sich"], praet: "beeilte sich", perf: "hat sich beeilt", exDe: "Wir müssen uns beeilen!", exEn: "We have to hurry!" },
+      { inf: "sich entspannen", en: "to relax", cat: "Reflexive", aux: "haben", praes: ["entspanne mich", "entspannst dich", "entspannt sich", "entspannen uns", "entspannt euch", "entspannen sich"], praet: "entspannte sich", perf: "hat sich entspannt", exDe: "Am Abend entspanne ich mich.", exEn: "In the evening I relax." },
+      { inf: "sich entschuldigen", en: "to apologize", cat: "Reflexive", aux: "haben", praes: ["entschuldige mich", "entschuldigst dich", "entschuldigt sich", "entschuldigen uns", "entschuldigt euch", "entschuldigen sich"], praet: "entschuldigte sich", perf: "hat sich entschuldigt", exDe: "Ich entschuldige mich für die Verspätung.", exEn: "I apologize for the delay." },
+      { inf: "sich vorstellen", en: "to introduce oneself / imagine", cat: "Reflexive", aux: "haben", praes: ["stelle mich vor", "stellst dich vor", "stellt sich vor", "stellen uns vor", "stellt euch vor", "stellen sich vor"], praet: "stellte sich vor", perf: "hat sich vorgestellt", exDe: "Darf ich mich vorstellen?", exEn: "May I introduce myself?" }
+    ];
+
+    const STORAGE_SAVED = "alltag_chroniken_saved_v1";
+    const STORAGE_THEME = "alltag_chroniken_theme_v1";
+
+    const state = {
+      view: "library", // library | reader | verbs
+      storyId: 1,
+      tierFilter: "all",
+      verbFilter: "all",
+      verbQuery: "",
+      openVerbs: new Set(),
+      selectedWord: null,
+      selectedSurface: null,
+      highlight: null,
+      openTrans: new Set(),
+      saved: new Map(),
+      dark: false
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function normalizeWord(raw) {
+      return raw.replace(/^[^a-zA-ZäöüÄÖÜß]+|[^a-zA-ZäöüÄÖÜß]+$/g, "").toLowerCase();
+    }
+
+    function getWordEntry(cleanKey, surface) {
+      if (DICT[cleanKey]) return DICT[cleanKey];
+      return {
+        base: surface || cleanKey,
+        en: "Context word (see paragraph English toggle below)",
+        cat: "Alltag",
+        tag: "core",
+        note: "Use the 'Show English' toggle under this paragraph to see this word in context."
+      };
+    }
+
+    function loadPersistence() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SAVED);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          arr.forEach(item => state.saved.set(item.key, item));
+        }
+        const theme = localStorage.getItem(STORAGE_THEME);
+        if (theme === "dark") {
+          state.dark = true;
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+      updateThemeIcon();
+    }
+
+    function persistSaved() {
+      try {
+        localStorage.setItem(STORAGE_SAVED, JSON.stringify(Array.from(state.saved.values())));
+      } catch (e) {}
+    }
+
+    function updateThemeIcon() {
+      const icon = document.getElementById("theme-icon");
+      if (icon) icon.textContent = state.dark ? "☀️" : "🌙";
+    }
+
+    function tokenizeParagraph(text) {
+      const parts = text.split(/(\s+|—)/);
+      return parts.map(part => {
+        if (!part || /^\s+$/.test(part) || part === "—") return part;
+        const clean = normalizeWord(part);
+        if (!clean) return escapeHtml(part);
+        const stripped = part.replace(/^[^a-zA-ZäöüÄÖÜß]+|[^a-zA-ZäöüÄÖÜß]+$/g, "");
+        const entry = getWordEntry(clean, stripped);
+        const active = state.selectedWord === clean ? "active-word" : "";
+        return `<span class="word-token ${active}" data-word="${escapeHtml(clean)}" data-tag="${escapeHtml(entry.tag)}">${escapeHtml(part)}</span>`;
+      }).join("");
+    }
+
+    function renderLibrary() {
+      const grid = document.getElementById("story-grid");
+      if (!grid) return;
+      const filtered = state.tierFilter === "all"
+        ? STORIES
+        : STORIES.filter(s => s.tier === state.tierFilter);
+
+      grid.innerHTML = filtered.map(s => `
+        <button type="button" class="story-card" data-open-story="${s.id}">
+          <div class="story-card-top">
+            <span class="tier-badge ${s.tier}">${escapeHtml(s.tierLabel)}</span>
+            <span class="story-meta">#${s.id} • ${escapeHtml(s.readTime)}</span>
+          </div>
+          <h2>${escapeHtml(s.title)}</h2>
+          <p>${escapeHtml(s.subtitle)}</p>
+          <div class="story-card-foot">
+            <span>${escapeHtml(s.tag)}</span>
+            <span>Read →</span>
+          </div>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll("[data-open-story]").forEach(btn => {
+        btn.addEventListener("click", () => openStory(Number(btn.dataset.openStory)));
+      });
+    }
+
+    function renderStoriesDrawer() {
+      const body = document.getElementById("stories-drawer-body");
+      if (!body) return;
+      const verbsItem = `
+        <button type="button" class="menu-item ${state.view === "verbs" ? "active" : ""}" id="drawer-verbs-btn" style="border-color:var(--accent);">
+          <div style="font-weight:800;font-size:13px;color:var(--accent);">⚡ Reference Section</div>
+          <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;">100 Essential Verbs</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">Präsens, Präteritum & Perfekt</div>
+        </button>
+      `;
+      const storyItems = STORIES.map(s => `
+        <button type="button" class="menu-item ${state.view === "reader" && state.storyId === s.id ? "active" : ""}" data-menu-story="${s.id}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+            <span class="tier-badge ${s.tier}">${escapeHtml(s.tierLabel)}</span>
+            <span class="story-meta">#${s.id} • ${escapeHtml(s.readTime)}</span>
+          </div>
+          <div style="font-family:var(--font-serif);font-size:15px;font-weight:700;">${escapeHtml(s.title)}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">${escapeHtml(s.tag)}</div>
+        </button>
+      `).join("");
+
+      body.innerHTML = verbsItem + storyItems;
+
+      body.querySelectorAll("[data-menu-story]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          closeDrawers();
+          openStory(Number(btn.dataset.menuStory));
+        });
+      });
+
+      const dvb = document.getElementById("drawer-verbs-btn");
+      if (dvb) {
+        dvb.addEventListener("click", () => {
+          closeDrawers();
+          showVerbs();
+        });
+      }
+    }
+
+    function renderReader() {
+      const story = STORIES.find(s => s.id === state.storyId) || STORIES[0];
+      const badge = document.getElementById("reader-tier-badge");
+      badge.className = `tier-badge ${story.tier}`;
+      badge.textContent = story.tierLabel;
+      document.getElementById("reader-meta").textContent = `Story #${story.id} • ${story.tag} • ${story.readTime}`;
+      document.getElementById("reader-title").textContent = story.title;
+      document.getElementById("reader-sub").textContent = story.subtitle;
+
+      const body = document.getElementById("story-body");
+      body.className = `${state.highlight === "arbeit" ? "hl-arbeit" : ""} ${state.highlight === "stretch" ? "hl-stretch" : ""}`;
+
+      body.innerHTML = story.paragraphs.map((p, idx) => {
+        const isOpen = state.openTrans.has(idx);
+        return `
+          <div class="paragraph-block">
+            <p class="story-p">${tokenizeParagraph(p.de)}</p>
+            <button type="button" class="trans-btn" data-trans="${idx}">
+              ${isOpen ? "Hide English ▴" : "Show English ▾"}
+            </button>
+            ${isOpen ? `<div class="trans-box">${escapeHtml(p.en)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      body.querySelectorAll(".word-token").forEach(el => {
+        el.addEventListener("click", () => {
+          const key = el.dataset.word;
+          state.selectedWord = key;
+          state.selectedSurface = el.textContent.replace(/^[^a-zA-ZäöüÄÖÜß]+|[^a-zA-ZäöüÄÖÜß]+$/g, "");
+          renderReader();
+          renderInspector();
+          openMobileSheet();
+        });
+      });
+
+      body.querySelectorAll("[data-trans]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.trans);
+          if (state.openTrans.has(idx)) state.openTrans.delete(idx);
+          else state.openTrans.add(idx);
+          renderReader();
+        });
+      });
+
+      document.getElementById("prev-story-btn").disabled = story.id <= 1;
+      document.getElementById("next-story-btn").disabled = story.id >= STORIES.length;
+    }
+
+    function buildInspectorHtml(isMobile) {
+      if (!state.selectedWord) {
+        return `
+          <div class="insp-empty">
+            <div style="font-size:28px;margin-bottom:6px;">📖</div>
+            <strong>Click any word</strong><br/>
+            Tap a German word in the story to see its base form, English meaning, and grammar note.
+          </div>
+        `;
+      }
+      const key = state.selectedWord;
+      const entry = getWordEntry(key, state.selectedSurface || key);
+      const isSaved = state.saved.has(key);
+      const tagClass = entry.tag === "arbeit" ? "arbeit" : entry.tag === "stretch" ? "stretch" : "";
+
+      return `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div>
+              <span class="insp-tag ${tagClass}">${escapeHtml(entry.cat)}</span>
+              <h3 class="insp-word">${escapeHtml(state.selectedSurface || key)}</h3>
+              <div class="insp-base">Base form: <strong>${escapeHtml(entry.base)}</strong></div>
+            </div>
+            ${isMobile ? `<button type="button" id="mobile-sheet-close" class="icon-close">×</button>` : ""}
+          </div>
+          <div class="insp-meaning">
+            <div class="insp-label">Meaning</div>
+            <div class="insp-val">${escapeHtml(entry.en)}</div>
+          </div>
+          ${entry.note ? `<div class="insp-note"><strong>Note:</strong> ${escapeHtml(entry.note)}</div>` : ""}
+          <button type="button" class="primary-btn ${isSaved ? "saved" : ""}" data-save-word="${escapeHtml(key)}">
+            ${isSaved ? "✓ Saved to Wordlist" : "Save Word"}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderInspector() {
+      const desktop = document.getElementById("inspector-desktop");
+      const mobile = document.getElementById("inspector-mobile");
+      if (desktop) desktop.innerHTML = buildInspectorHtml(false);
+      if (mobile) mobile.innerHTML = buildInspectorHtml(true);
+
+      document.querySelectorAll("[data-save-word]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.saveWord;
+          if (state.saved.has(key)) {
+            state.saved.delete(key);
+          } else {
+            const entry = getWordEntry(key, state.selectedSurface || key);
+            state.saved.set(key, { key, ...entry });
+          }
+          persistSaved();
+          renderInspector();
+          renderSavedDrawer();
+        });
+      });
+
+      const closeBtn = document.getElementById("mobile-sheet-close");
+      if (closeBtn) closeBtn.addEventListener("click", closeMobileSheet);
+    }
+
+    function renderSavedDrawer() {
+      const countEl = document.getElementById("saved-count");
+      const body = document.getElementById("saved-drawer-body");
+      if (countEl) countEl.textContent = String(state.saved.size);
+      if (!body) return;
+
+      if (state.saved.size === 0) {
+        body.innerHTML = `<div class="insp-empty">No saved words yet.<br/>Click any word in a story and hit <strong>Save Word</strong>.</div>`;
+        return;
+      }
+
+      body.innerHTML = Array.from(state.saved.values()).map(item => `
+        <div class="saved-item">
+          <div>
+            <div style="font-weight:700;font-size:14px;">${escapeHtml(item.base)}</div>
+            <div style="font-size:12px;color:var(--muted);">${escapeHtml(item.en)}</div>
+          </div>
+          <button type="button" data-remove-saved="${escapeHtml(item.key)}" style="background:none;border:none;color:var(--danger);font-size:12px;font-weight:700;">Remove</button>
+        </div>
+      `).join("");
+
+      body.querySelectorAll("[data-remove-saved]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.saved.delete(btn.dataset.removeSaved);
+          persistSaved();
+          renderSavedDrawer();
+          renderInspector();
+        });
+      });
+    }
+
+    function renderVerbs() {
+      const q = state.verbQuery.trim().toLowerCase();
+      const filtered = VERBS.filter(v => {
+        const matchCat = state.verbFilter === "all" || v.cat === state.verbFilter;
+        const matchQuery = !q ||
+          v.inf.toLowerCase().includes(q) ||
+          v.en.toLowerCase().includes(q) ||
+          v.perf.toLowerCase().includes(q) ||
+          v.praet.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      const countEl = document.getElementById("verbs-count");
+      if (countEl) countEl.textContent = `Showing ${filtered.length} of ${VERBS.length} verbs`;
+      const grid = document.getElementById("verbs-grid");
+      if (!grid) return;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="insp-empty" style="grid-column:1/-1;">No verbs matched your search.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(v => {
+        const isOpen = state.openVerbs.has(v.inf);
+        const auxCls = v.aux === "sein" ? "aux-sein" : "aux-haben";
+        return `
+          <div class="verb-card ${isOpen ? "open" : ""}" data-verb-card="${escapeHtml(v.inf)}">
+            <button type="button" class="verb-head" data-verb-toggle="${escapeHtml(v.inf)}">
+              <div>
+                <h3 class="verb-inf">${escapeHtml(v.inf)}</h3>
+                <div class="verb-en">${escapeHtml(v.en)}</div>
+              </div>
+              <span style="font-size:14px;color:var(--muted);font-weight:700;">${isOpen ? "▴" : "▾"}</span>
+            </button>
+            <div class="verb-badges">
+              <span class="v-badge">${escapeHtml(v.cat)}</span>
+              <span class="v-badge ${auxCls}">Perfekt: ${escapeHtml(v.aux)}</span>
+            </div>
+            <div class="verb-body">
+              <table class="conj-table">
+                <tbody>
+                  <tr><td>ich</td><td>${escapeHtml(v.praes[0])}</td></tr>
+                  <tr><td>du</td><td>${escapeHtml(v.praes[1])}</td></tr>
+                  <tr><td>er / sie / es</td><td>${escapeHtml(v.praes[2])}</td></tr>
+                  <tr><td>wir</td><td>${escapeHtml(v.praes[3])}</td></tr>
+                  <tr><td>ihr</td><td>${escapeHtml(v.praes[4])}</td></tr>
+                  <tr><td>sie / Sie</td><td>${escapeHtml(v.praes[5])}</td></tr>
+                </tbody>
+              </table>
+              <div class="tense-row">
+                <div class="tense-box">
+                  <strong>Präteritum</strong>
+                  <span>${escapeHtml(v.praet)}</span>
+                </div>
+                <div class="tense-box">
+                  <strong>Perfekt</strong>
+                  <span>${escapeHtml(v.perf)}</span>
+                </div>
+              </div>
+              <div class="verb-ex">
+                <div class="de">${escapeHtml(v.exDe)}</div>
+                <div class="en">${escapeHtml(v.exEn)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-verb-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const inf = btn.dataset.verbToggle;
+          if (state.openVerbs.has(inf)) state.openVerbs.delete(inf);
+          else state.openVerbs.add(inf);
+          renderVerbs();
+        });
+      });
+    }
+
+    function openStory(id) {
+      state.view = "reader";
+      state.storyId = id;
+      state.openTrans.clear();
+      state.selectedWord = null;
+      state.selectedSurface = null;
+      document.getElementById("library-view").classList.add("hidden");
+      document.getElementById("verbs-view").classList.add("hidden");
+      document.getElementById("reader-view").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderReader();
+      renderInspector();
+      renderStoriesDrawer();
+    }
+
+    function showLibrary() {
+      state.view = "library";
+      document.getElementById("reader-view").classList.add("hidden");
+      document.getElementById("verbs-view").classList.add("hidden");
+      document.getElementById("library-view").classList.remove("hidden");
+      closeMobileSheet();
+      renderStoriesDrawer();
+    }
+
+    function showVerbs() {
+      state.view = "verbs";
+      document.getElementById("library-view").classList.add("hidden");
+      document.getElementById("reader-view").classList.add("hidden");
+      document.getElementById("verbs-view").classList.remove("hidden");
+      closeMobileSheet();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderVerbs();
+      renderStoriesDrawer();
+    }
+
+    function openMobileSheet() {
+      const wrap = document.getElementById("mobile-sheet-wrap");
+      if (wrap) wrap.classList.add("open");
+    }
+
+    function closeMobileSheet() {
+      const wrap = document.getElementById("mobile-sheet-wrap");
+      if (wrap) wrap.classList.remove("open");
+    }
+
+    function openDrawer(id) {
+      closeDrawers();
+      const drawer = document.getElementById(id);
+      if (drawer) drawer.classList.add("open");
+      document.getElementById("backdrop").classList.add("open");
+    }
+
+    function closeDrawers() {
+      document.getElementById("stories-drawer").classList.remove("open");
+      document.getElementById("saved-drawer").classList.remove("open");
+      document.getElementById("backdrop").classList.remove("open");
+    }
+
+    function setHighlight(mode) {
+      state.highlight = state.highlight === mode ? null : mode;
+      document.getElementById("hl-arbeit-btn").classList.toggle("active-arbeit", state.highlight === "arbeit");
+      document.getElementById("hl-stretch-btn").classList.toggle("active-stretch", state.highlight === "stretch");
+      document.getElementById("hl-clear-btn").classList.toggle("hidden", !state.highlight);
+      renderReader();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("home-brand-btn").addEventListener("click", showLibrary);
+      document.getElementById("back-library-btn").addEventListener("click", showLibrary);
+      document.getElementById("verbs-nav-btn").addEventListener("click", showVerbs);
+      document.getElementById("hero-verbs-btn").addEventListener("click", showVerbs);
+      document.getElementById("verbs-back-btn").addEventListener("click", showLibrary);
+      document.getElementById("stories-menu-btn").addEventListener("click", () => openDrawer("stories-drawer"));
+      document.getElementById("stories-close").addEventListener("click", closeDrawers);
+      document.getElementById("saved-btn").addEventListener("click", () => openDrawer("saved-drawer"));
+      document.getElementById("saved-close").addEventListener("click", closeDrawers);
+      document.getElementById("backdrop").addEventListener("click", closeDrawers);
+
+      document.getElementById("theme-btn").addEventListener("click", () => {
+        state.dark = !state.dark;
+        document.documentElement.classList.toggle("dark", state.dark);
+        try { localStorage.setItem(STORAGE_THEME, state.dark ? "dark" : "light"); } catch (e) {}
+        updateThemeIcon();
+      });
+
+      document.getElementById("hl-arbeit-btn").addEventListener("click", () => setHighlight("arbeit"));
+      document.getElementById("hl-stretch-btn").addEventListener("click", () => setHighlight("stretch"));
+      document.getElementById("hl-clear-btn").addEventListener("click", () => setHighlight(null));
+
+      document.querySelectorAll("[data-filter]").forEach(tab => {
+        tab.addEventListener("click", () => {
+          state.tierFilter = tab.dataset.filter;
+          document.querySelectorAll("[data-filter]").forEach(t => t.classList.toggle("active", t === tab));
+          renderLibrary();
+        });
+      });
+
+      document.querySelectorAll("[data-vfilter]").forEach(tab => {
+        tab.addEventListener("click", () => {
+          state.verbFilter = tab.dataset.vfilter;
+          document.querySelectorAll("[data-vfilter]").forEach(t => t.classList.toggle("active", t === tab));
+          renderVerbs();
+        });
+      });
+
+      document.getElementById("verb-search-input").addEventListener("input", (e) => {
+        state.verbQuery = e.target.value;
+        renderVerbs();
+      });
+
+      document.getElementById("prev-story-btn").addEventListener("click", () => {
+        if (state.storyId > 1) openStory(state.storyId - 1);
+      });
+      document.getElementById("next-story-btn").addEventListener("click", () => {
+        if (state.storyId < STORIES.length) openStory(state.storyId + 1);
+      });
+
+      document.getElementById("clear-saved-btn").addEventListener("click", () => {
+        state.saved.clear();
+        persistSaved();
+        renderSavedDrawer();
+        renderInspector();
+      });
+
+      document.getElementById("export-saved-btn").addEventListener("click", () => {
+        const lines = Array.from(state.saved.values()).map(i => `${i.base} — ${i.en}`).join("\n");
+        const text = lines || "No saved words yet.";
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        const btn = document.getElementById("export-saved-btn");
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy .txt"; }, 1400);
+      });
+
+      loadPersistence();
+      renderLibrary();
+      renderStoriesDrawer();
+      renderSavedDrawer();
+      renderInspector();
+    });
+  </script>
+</body>
+</html>
